@@ -57,7 +57,7 @@ bp = site['base_path']
 nf = render('404', 'ページが見つかりません', 'お探しのページは、移動または削除された可能性があります。',
             '<p><a class="btn" href="{{R}}">トップページへ戻る</a></p>', 0, '/404.html')
 nf = nf.replace('href="assets/', 'href="%s/assets/' % bp).replace('src="assets/', 'src="%s/assets/' % bp)
-nf = nf.replace('href="favicon', 'href="%s/favicon' % bp).replace('src="favicon', 'src="%s/favicon' % bp)
+nf = nf.replace('href="favicon', 'href="%s/favicon' % bp).replace('src="favicon', 'src="%s/favicon' % bp).replace('href="apple-touch-icon', 'href="%s/apple-touch-icon' % bp)
 nf = nf.replace('href="about/', 'href="%s/about/' % bp)
 for s, _ in site['nav']:
     nf = nf.replace('href="%s/"' % s, 'href="%s/%s/"' % (bp, s))
