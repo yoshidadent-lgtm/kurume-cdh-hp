@@ -43,6 +43,21 @@ IMGMAP = {  # 旧パス: (新パス, alt, 幅, 高さ, class)
     # 女子指定寮のチラシ（外部広告）。旧サイトでは、本文でなくアイキャッチ・ギャラリー側にあった可能性があるため、APPEND で置く。
 }
 # ページ末尾に足す文章（旧サイトの iframe の地図は、外部読み込みになるため、リンクに替える）
+PREPEND = {'opencampus': '''<section><h2>次回のオープンキャンパス</h2>
+<table class="info">
+<tr><th>日程</th><td><strong>{{OC_DATE}}</strong></td></tr>
+<tr><th>時間</th><td>{{OC_TIME}}</td></tr>
+<tr><th>参加費</th><td>無料（服装は自由です）</td></tr>
+<tr><th>定員</th><td>各回{{OC_CAP}}</td></tr>
+<tr><th>お申込み</th><td>{{OC_DEADLINE}}にお申し込みください。</td></tr>
+</table>
+<h3>こんなことができます</h3>
+<ul>
+<li>友人や保護者の方との参加も、大歓迎です。</li>
+<li>寮の見学ができます（ご希望の方）。</li>
+<li>オープンキャンパスにご参加いただくと、受験料が1万円免除になります。</li>
+<li>リピーターの方には、面接指導などの特典があります。</li>
+</ul></section>'''}
 APPEND = {'results': '''<section><p><img class="photo" src="{{R}}assets/images/results/2026-12.webp" alt="令和9年度入学生 一般選抜（1回）・社会人選抜（2回）・総合型選抜（4回） 入学試験結果。合格番号は、2401、2403。" loading="lazy" width="2000" height="1125"></p>
 <h3>令和9年度入学生 一般選抜（1回）・社会人選抜（2回）・総合型選抜（4回） 入学試験結果</h3></section>''', 'dormitory': '''<section><p><a href="{{R}}assets/images/dormitory/villa-mary-flyer.jpg"><img class="photo flyer" src="{{R}}assets/images/dormitory/villa-mary-flyer.jpg" alt="女子指定寮 Villa Mary（ヴィラマリア）のチラシ。内容は、下の文章をご覧ください。" loading="lazy" width="1414" height="2000"></a></p>
 <p><small>画像をクリックすると、大きく表示されます。（2024年のチラシです。最新の内容は、管理会社へお問い合わせください。）</small></p></section>
@@ -287,7 +302,7 @@ def main(path):
         title, body = (i.findtext('title') or '').strip(), g(i, 'content:encoded') or ''
         title = TITLES.get(g(i, 'wp:post_name'), title)
         if t == 'page' and g(i, 'wp:post_name') in SLUG:
-            pages.append({'slug': SLUG[g(i, 'wp:post_name')], 'title': title, 'lead': '', 'body': '<section>%s</section>' % clean(body) + APPEND.get(SLUG[g(i, 'wp:post_name')], ''), 'old_slug': g(i, 'wp:post_name')})
+            pages.append({'slug': SLUG[g(i, 'wp:post_name')], 'title': title, 'lead': '', 'body': PREPEND.get(SLUG[g(i, 'wp:post_name')], '') + '<section>%s</section>' % clean(body) + APPEND.get(SLUG[g(i, 'wp:post_name')], ''), 'old_slug': g(i, 'wp:post_name')})
         elif t == 'post':
             news.append({'date': g(i, 'wp:post_date')[:10], 'title': title, 'body': clean(body) + NEWS_APPEND.get(g(i, 'wp:post_id'), ''), 'id': g(i, 'wp:post_id')})
     for pg in pages:

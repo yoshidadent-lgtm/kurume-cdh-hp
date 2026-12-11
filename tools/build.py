@@ -7,6 +7,7 @@ site = json.loads((ROOT/'data/site.json').read_text(encoding='utf-8'))
 pages = json.loads((ROOT/'data/pages.json').read_text(encoding='utf-8'))
 _imp = ROOT/'data/imported_pages.json'
 if _imp.exists(): pages += json.loads(_imp.read_text(encoding='utf-8'))
+oc = json.loads((ROOT/'data/opencampus.json').read_text(encoding='utf-8')) if (ROOT/'data/opencampus.json').exists() else {}
 news = json.loads((ROOT/'data/news.json').read_text(encoding='utf-8')) if (ROOT/'data/news.json').exists() else []
 _nm = ROOT/'data/news_manual.json'     # 手で足すお知らせ（取り込み直しても消えない）
 if _nm.exists(): news = sorted(news + json.loads(_nm.read_text(encoding='utf-8')), key=lambda n: n['date'], reverse=True)
@@ -45,11 +46,13 @@ def render(slug, title, lead, body, depth, canon_path):
     page = page.replace('{{NEWS}}', news_html(R))
     full = site['name_ja'] if not slug else '%s | %s' % (title, site['name_ja'])
     rep = {'{{TITLE}}': e(full), '{{ROBOTS}}': ('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">\n' if site.get('noindex') else ''), '{{DESC}}': e(describe(body, site['description']) if slug not in ('',) else site['description']), '{{CANON}}': site['origin'] + canon_path,
-           '{{BODYCLASS}}': ('home' if not slug else 'page'), '{{NAV}}': nav, '{{MBAR}}': mbar, '{{FNAV}}': ' / '.join('<a href="%s%s/">%s</a>' % (R, s, e(n)) for s, n in site.get('footer_nav', [])), '{{NAME_JA}}': e(site['name_ja']), '{{ASSETV}}': ASSETV, '{{AFFIL}}': e(site.get('affiliation', '')), '{{NAME_EN}}': e(site['name_en']),
+           '{{BODYCLASS}}': ('home' if not slug else 'page'), '{{OC_DATE}}': e(oc.get('date', '')), '{{OC_TIME}}': e(oc.get('time', '')), '{{OC_CAP}}': e(oc.get('capacity', '')), '{{OC_DEADLINE}}': e(oc.get('deadline', '')), '{{NAV}}': nav, '{{MBAR}}': mbar, '{{FNAV}}': ' / '.join('<a href="%s%s/">%s</a>' % (R, s, e(n)) for s, n in site.get('footer_nav', [])), '{{NAME_JA}}': e(site['name_ja']), '{{ASSETV}}': ASSETV, '{{AFFIL}}': e(site.get('affiliation', '')), '{{NAME_EN}}': e(site['name_en']),
            '{{H1}}': e(title if slug else site['name_en']), '{{LEAD}}': e(lead), '{{ADDRESS}}': e(site['address']),
            '{{TEL}}': e(site['tel']), '{{YEAR}}': YEAR, '{{R}}': R}
     for k, v in rep.items():
         page = page.replace(k, v)
+    for k in ('{{OC_DATE}}', '{{OC_TIME}}', '{{OC_CAP}}', '{{OC_DEADLINE}}'):   # 見出しなどに入った分も、置き換える
+        page = page.replace(k, rep[k])
     return page.replace('href=""', 'href="./"')
 
 def write(rel, text):

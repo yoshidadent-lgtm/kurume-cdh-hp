@@ -124,3 +124,6 @@ main:focus{outline:none}
   .brand img{width:38px;height:38px}
   .menu-btn{padding:6px 12px;font-size:.9rem}
 }
+
+.quick-card .oc-next{margin:0 0 2px;font-size:1rem}.quick-card .oc-next strong{font-size:1.2rem;color:#9a3412}
+.quick-card .oc-sub{margin:0 0 8px;font-size:.88rem;color:var(--muted)}
