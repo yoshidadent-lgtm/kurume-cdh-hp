@@ -71,6 +71,12 @@ NEWS_APPEND = {'3022': '''<p><a href="{{R}}assets/images/news/parking-map-2026.w
 TITLES = {'page-2465': '女子指定寮のご案内'}  # 旧サイトの管理用の名前（外部広告（女子寮））を、公開向けの見出しに替える
 KEEP = {'p','h2','h3','h4','h5','ul','ol','li','table','thead','tbody','tr','th','td','a','strong','b','em','br','dl','dt','dd','blockquote'}
 DROP = {'script','style','iframe','img','form','input','button','select','textarea','svg','noscript','video','audio'}
+# 申込みフォーム（旧：Contact Form 7）の場所に出す案内。フォームが用意できたら、リンクに差し替える。
+FORM_NOTICE = ('<p class="notice"><strong>オンラインのお申込みフォームは、準備中です。</strong><br>'
+               '恐れ入りますが、お電話（<a href="tel:0942346116">0942-34-6116</a>、受付 9:00〜17:00・日曜祝日を除く）、'
+               'または FAX（0942-32-7052）で、お申込み・お問い合わせください。</p>')
+JOB_NOTICE = ('<p class="notice"><strong>求人票の様式は、準備中です。</strong><br>'
+              'お問い合わせは、久留米歯科衛生専門学校 求人係（電話 <a href="tel:0942346116">0942-34-6116</a>）まで、お願いします。</p>')
 PENDING = '<p class="pending">（準備中）この部分は、新サイトで作り直します。</p>'
 
 class Clean(HTMLParser):
@@ -181,6 +187,8 @@ PROVIDED['school_file'] = pdf_list([
     ('assets/pdf/disclosure/10-net-assets-statement-r5-r7.pdf', '正味財産増減計算書内訳表（令和5〜7年度）'),
 ])
 # 求人・見学実習ページ「見学実習資料」（recruitng_file3）
+PROVIDED['recruitng_file'] = JOB_NOTICE     # 新卒者の求人票の様式（未受領）
+PROVIDED['recruitng_file2'] = JOB_NOTICE    # 既卒者の求人票の様式（未受領）
 PROVIDED['recruitng_file3'] = pdf_list([
     ('assets/pdf/forms/visit-practice-request.pdf', '本校学生の見学実習について（お願い）'),
     ('assets/pdf/forms/visit-practice-application.pdf', '見学実習生申込書'),
@@ -232,8 +240,9 @@ def clean(src):
         return m.group(0)
     src = re.sub(r'\[ngg[^\]]*?ids="(\d+)"[^\]]*\]', _g, src)
     src = re.sub(r"\[call_php[^\]]*\]", '@@PENDING@@', src)
-    src = re.sub(r"\[(?:ngg|contact-form-7|gallery|[a-z_]+)[^\]]*\]", '@@PENDING@@', src)
-    c = Clean(); c.feed(src); out = ''.join(c.out).replace('@@PENDING@@', PENDING)
+    src = re.sub(r"\[contact-form-7[^\]]*\]", '@@FORM@@', src)
+    src = re.sub(r"\[(?:ngg|gallery|[a-z_]+)[^\]]*\]", '@@PENDING@@', src)
+    c = Clean(); c.feed(src); out = ''.join(c.out).replace('@@PENDING@@', PENDING).replace('@@FORM@@', FORM_NOTICE)
     for k, v in galleries.items(): out = out.replace(k, v)
     out = re.sub(r'<(ul|ol)>\s*(<(?:ul|ol)>)', r'\2', out); out = re.sub(r'(</(?:ul|ol)>)\s*</(?:ul|ol)>', r'\1', out)   # 旧サイトの <ul> の中に <ul> が入る形を直す
     out = re.sub(r'((?:\s*<a href="[^"]*">[^<]{1,24}</a>){3,})',

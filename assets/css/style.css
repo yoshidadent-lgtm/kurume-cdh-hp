@@ -53,3 +53,4 @@ table.info{border-collapse:collapse;width:100%}table.info th,table.info td{borde
 a:focus-visible,button:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
 main:focus{outline:none}
 .news li a{display:inline-block;padding:5px 0}
+.notice{background:#eef6ff;border:1px solid #b9d6f5;border-radius:8px;padding:12px 16px;margin:12px 0}

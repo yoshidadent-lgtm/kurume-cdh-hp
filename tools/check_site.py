@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from collections import Counter, defaultdict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE_NOINDEX = bool(json.loads((ROOT / 'data/site.json').read_text(encoding='utf-8')).get('noindex'))
 SKIP_DIRS = {'.git', 'templates', 'tools', 'data', 'docs', '.github', 'node_modules'}
 problems = defaultdict(list)    # 重大
 warnings = defaultdict(list)    # 注意
@@ -56,6 +57,9 @@ for f in sorted(pages):
     if not p.title.strip(): add('タイトル', 'ERR', n)
     titles[p.title.strip()] += 1
     d = p.meta.get('description', '')
+    _noidx = 'noindex' in p.meta.get('robots', '')
+    if SITE_NOINDEX and not _noidx: add('検索に載せない設定（noindex）が、ページにない', 'ERR', n)
+    if not SITE_NOINDEX and _noidx: add('検索を許可する設定なのに、noindex が残っている', 'ERR', n)
     if not d: add('説明文（description）なし', 'WARN', n)
     descs[d] += 1
     h1 = [x for x in p.h if x[0] == 'h1']
@@ -104,9 +108,15 @@ for k, c in descs.items():
 
 # sitemap と robots
 sm = (ROOT / 'sitemap.xml').read_text(encoding='utf-8') if (ROOT / 'sitemap.xml').exists() else ''
+_rb = (ROOT / 'robots.txt').read_text(encoding='utf-8') if (ROOT / 'robots.txt').exists() else ''
+if SITE_NOINDEX:
+    if 'Disallow: /' not in _rb: add('robots.txt が、巡回を断る内容になっていない', 'ERR', _rb.strip())
+    if sm: add('検索に載せない設定なのに、sitemap.xml がある', 'ERR', 'sitemap.xml')
+elif 'Disallow: /\n' in _rb or 'Disallow: /\r' in _rb or _rb.strip().endswith('Disallow: /'):
+    add('検索を許可する設定なのに、robots.txt が巡回を断っている', 'ERR', _rb.strip())
 urls = re.findall(r'<loc>([^<]+)</loc>', sm)
 site = json.loads((ROOT / 'data/site.json').read_text(encoding='utf-8'))
-for f in pages:
+for f in ([] if SITE_NOINDEX else pages):
     if f.name == '404.html': continue
     path = '/' + rel(f).replace('index.html', '')
     if not any(u.endswith(path) or u == site['origin'] + path for u in urls): add('sitemapにないページ', 'WARN', rel(f))
@@ -158,6 +168,6 @@ def show(title, d):
         for x in v[:6]: print('    - ' + x)
         if len(v) > 6: print('    …ほか%d件' % (len(v) - 6))
 
-print('点検したページ：%d' % len(pages))
+print('点検したページ：%d（検索：%s）' % (len(pages), '載せない（noindex）' if SITE_NOINDEX else '許可'))
 show('重大な問題', problems); show('注意', warnings)
 sys.exit(1 if problems else 0)

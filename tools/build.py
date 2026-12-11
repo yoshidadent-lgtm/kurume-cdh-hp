@@ -28,7 +28,7 @@ def render(slug, title, lead, body, depth, canon_path):
     page = tpl('header.html') + body + tpl('footer.html')
     page = page.replace('{{NEWS}}', news_html(R))
     full = site['name_ja'] if not slug else '%s | %s' % (title, site['name_ja'])
-    rep = {'{{TITLE}}': e(full), '{{DESC}}': e(describe(body, site['description']) if slug not in ('',) else site['description']), '{{CANON}}': site['origin'] + canon_path,
+    rep = {'{{TITLE}}': e(full), '{{ROBOTS}}': ('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">\n' if site.get('noindex') else ''), '{{DESC}}': e(describe(body, site['description']) if slug not in ('',) else site['description']), '{{CANON}}': site['origin'] + canon_path,
            '{{NAV}}': nav, '{{FNAV}}': ' / '.join('<a href="%s%s/">%s</a>' % (R, s, e(n)) for s, n in site.get('footer_nav', [])), '{{NAME_JA}}': e(site['name_ja']), '{{NAME_EN}}': e(site['name_en']),
            '{{H1}}': e(title if slug else site['name_en']), '{{LEAD}}': e(lead), '{{ADDRESS}}': e(site['address']),
            '{{TEL}}': e(site['tel']), '{{YEAR}}': YEAR, '{{R}}': R}
@@ -64,10 +64,16 @@ for s, _ in site['nav']:
 nf = nf.replace('href=""', 'href="%s/"' % bp).replace('href="privacy/"', 'href="%s/privacy/"' % bp)
 write('404.html', nf)
 
-write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-      + ''.join('<url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')
-write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % site['origin'])
-print('生成しました：%d ページ' % len(urls))
+if site.get('noindex'):
+    # 検索に載せない間：サイトマップは作らず、robots.txt で巡回も断る（各ページには noindex も入る）
+    sm = ROOT / 'sitemap.xml'
+    if sm.exists(): sm.unlink()
+    write('robots.txt', 'User-agent: *\nDisallow: /\n')
+else:
+    write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + ''.join('<url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')
+    write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % site['origin'])
+print('生成しました：%d ページ（検索：%s）' % (len(urls), '載せない（noindex）' if site.get('noindex') else '許可'))
 
 # 公開前の警告：本文に「【要確認」「（準備中）」が残っていないか
 import re as _re

@@ -1,0 +1,59 @@
+# GitHub Pages に公開する。main に反映されたときと、手動で実行したときに動く。
+# 公開するのは、サイトに必要なファイルだけ（tools / templates / data / docs / .github / CLAUDE.md などは含めない）。
+# 公開の前に、自動点検（tools/check_site.py）を行い、重大な問題があれば、公開しない。
+name: GitHub Pages に公開
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 自動点検（重大な問題があれば止める）
+        run: |
+          set -eu
+          python3 -m pip install --quiet pillow pypdf
+          python3 tools/check_site.py
+
+      - name: 公開するファイルだけを集める
+        run: |
+          set -eu
+          mkdir _site
+          rsync -a \
+            --exclude='.git/' --exclude='.github/' --exclude='_site/' \
+            --exclude='tools/' --exclude='templates/' --exclude='data/' --exclude='docs/' \
+            --exclude='CLAUDE.md' --exclude='README.md' --exclude='.gitignore' \
+            ./ _site/
+          touch _site/.nojekyll
+          test -f _site/index.html
+          test -f _site/robots.txt
+          echo "公開するファイル数：$(find _site -type f | wc -l)"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
