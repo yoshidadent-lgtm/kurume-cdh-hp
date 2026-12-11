@@ -22,6 +22,16 @@ def describe(body, fallback):
     txt = re.sub(r'（準備中）[^。]*。', '', txt).replace('【要確認', '').strip()
     return (txt[:108] + '…') if len(txt) > 110 else (txt or fallback)
 
+import hashlib
+def _asset_version():
+    # CSS・JSの内容から作る短い番号。ファイルを変えると番号が変わり、ブラウザが古い保存を使い続けるのを防ぐ。
+    h = hashlib.md5()
+    for rel in ('assets/css/style.css', 'assets/js/menu.js'):
+        f = ROOT / rel
+        if f.exists(): h.update(f.read_bytes())
+    return h.hexdigest()[:8]
+ASSETV = _asset_version()
+
 def render(slug, title, lead, body, depth, canon_path):
     R = '../' * depth
     nav = ''.join('<a href="%s%s/"%s>%s</a>' % (R, s, ' aria-current="page"' if s == slug else '', e(t)) for s, t in site['nav'])
@@ -29,7 +39,7 @@ def render(slug, title, lead, body, depth, canon_path):
     page = page.replace('{{NEWS}}', news_html(R))
     full = site['name_ja'] if not slug else '%s | %s' % (title, site['name_ja'])
     rep = {'{{TITLE}}': e(full), '{{ROBOTS}}': ('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">\n' if site.get('noindex') else ''), '{{DESC}}': e(describe(body, site['description']) if slug not in ('',) else site['description']), '{{CANON}}': site['origin'] + canon_path,
-           '{{NAV}}': nav, '{{FNAV}}': ' / '.join('<a href="%s%s/">%s</a>' % (R, s, e(n)) for s, n in site.get('footer_nav', [])), '{{NAME_JA}}': e(site['name_ja']), '{{AFFIL}}': e(site.get('affiliation', '')), '{{NAME_EN}}': e(site['name_en']),
+           '{{NAV}}': nav, '{{FNAV}}': ' / '.join('<a href="%s%s/">%s</a>' % (R, s, e(n)) for s, n in site.get('footer_nav', [])), '{{NAME_JA}}': e(site['name_ja']), '{{ASSETV}}': ASSETV, '{{AFFIL}}': e(site.get('affiliation', '')), '{{NAME_EN}}': e(site['name_en']),
            '{{H1}}': e(title if slug else site['name_en']), '{{LEAD}}': e(lead), '{{ADDRESS}}': e(site['address']),
            '{{TEL}}': e(site['tel']), '{{YEAR}}': YEAR, '{{R}}': R}
     for k, v in rep.items():
