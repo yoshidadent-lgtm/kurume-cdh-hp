@@ -57,7 +57,28 @@ PREPEND = {'opencampus': '''<section><h2>次回のオープンキャンパス</h
 <li>寮の見学ができます（ご希望の方）。</li>
 <li>オープンキャンパスにご参加いただくと、受験料が1万円免除になります。</li>
 <li>リピーターの方には、面接指導などの特典があります。</li>
-</ul></section>'''}
+</ul>
+<h3>当日のスケジュール</h3>
+<ul class="schedule">
+<li><strong>10:30〜　受付・全体説明会</strong><br>学校紹介や入試・学費等についての説明を行います。</li>
+<li><strong>11:00〜　体験実習</strong><br>スケーリングやシーラント、歯のストラップづくりなどの体験を行います。</li>
+<li><strong>12:00〜　在校生との懇談会</strong><br>在校生との楽しい懇談会です。リアルな学生生活が聞けます。</li>
+<li><strong>13:00〜　閉会</strong><br>閉会後に、希望者に対して、個別相談や学生寮の見学を実施します。</li>
+</ul>
+<h3>体験プログラム</h3>
+<ul>
+<li><strong>スケーリング：</strong>模型の歯石をとって、ピカピカにしてみよう！</li>
+<li><strong>シーラント：</strong>歯をプラスチック樹脂で埋めてみよう！　作ったものは持ち帰れるよ！</li>
+<li><strong>型取り（歯のストラップづくり）：</strong>専用の材料を使って、歯のストラップを作ってみよう！</li>
+<li><strong>レジン充填：</strong>虫歯部分を削って、その部分にレジン（白い樹脂）を埋め込んでみよう！</li>
+</ul>
+<h3>オープンキャンパスのチラシ</h3>
+<div class="flyers">
+<a href="{{R}}assets/images/opencampus/flyer-1.webp"><img src="{{R}}assets/images/opencampus/flyer-1.webp" alt="オープンキャンパスのチラシ（表）。2026-2027年度の開催日、時間、定員、特典、アクセス。内容は、このページの上の表と文章をご覧ください。" loading="lazy" width="1075" height="1520"></a>
+<a href="{{R}}assets/images/opencampus/flyer-2.webp"><img src="{{R}}assets/images/opencampus/flyer-2.webp" alt="オープンキャンパスのチラシ（裏）。当日のスケジュール、体験プログラム、本校の7つの強み。" loading="lazy" width="1075" height="1520"></a>
+</div>
+<p><a href="{{R}}assets/pdf/opencampus-flyer-2026-2027.pdf" target="_blank" rel="noopener">チラシ（PDF・2ページ）を開く</a></p>
+</section>'''}
 APPEND = {'results': '''<section><p><img class="photo" src="{{R}}assets/images/results/2026-12.webp" alt="令和9年度入学生 一般選抜（1回）・社会人選抜（2回）・総合型選抜（4回） 入学試験結果。合格番号は、2401、2403。" loading="lazy" width="2000" height="1125"></p>
 <h3>令和9年度入学生 一般選抜（1回）・社会人選抜（2回）・総合型選抜（4回） 入学試験結果</h3></section>''', 'dormitory': '''<section><p><a href="{{R}}assets/images/dormitory/villa-mary-flyer.jpg"><img class="photo flyer" src="{{R}}assets/images/dormitory/villa-mary-flyer.jpg" alt="女子指定寮 Villa Mary（ヴィラマリア）のチラシ。内容は、下の文章をご覧ください。" loading="lazy" width="1414" height="2000"></a></p>
 <p><small>画像をクリックすると、大きく表示されます。（2024年のチラシです。最新の内容は、管理会社へお問い合わせください。）</small></p></section>

@@ -127,3 +127,8 @@ main:focus{outline:none}
 
 .quick-card .oc-next{margin:0 0 2px;font-size:1rem}.quick-card .oc-next strong{font-size:1.2rem;color:#9a3412}
 .quick-card .oc-sub{margin:0 0 8px;font-size:.88rem;color:var(--muted)}
+
+.flyers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:8px 0}
+.flyers img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 12px #0b84791a;display:block}
+.schedule{list-style:none;padding:0}
+.schedule li{border-left:5px solid var(--accent);background:var(--bg2);padding:8px 12px;margin:8px 0;border-radius:0 10px 10px 0}
