@@ -122,7 +122,7 @@
   "slug": "results",
   "title": "合格発表",
   "lead": "",
-  "body": "<section>合格発表\n    \n    <h2>EXAMINATION　RESULTS</h2>\n\n</a></section><section><p><img class=\"photo\" src=\"{{R}}assets/images/results/2026-12.webp\" alt=\"令和9年度入学生 一般選抜（1回）・社会人選抜（2回）・総合型選抜（4回） 入学試験結果。合格番号は、2401、2403。\" loading=\"lazy\" width=\"2000\" height=\"1125\"></p>\n<h3>令和9年度入学生 一般選抜（1回）・社会人選抜（2回）・総合型選抜（4回） 入学試験結果</h3>\n<p>合格番号：2401、2403</p></section>",
+  "body": "<section>合格発表\n    \n    <h2>EXAMINATION　RESULTS</h2>\n\n</a></section><section><p><img class=\"photo\" src=\"{{R}}assets/images/results/2026-12.webp\" alt=\"令和9年度入学生 一般選抜（1回）・社会人選抜（2回）・総合型選抜（4回） 入学試験結果。合格番号は、2401、2403。\" loading=\"lazy\" width=\"2000\" height=\"1125\"></p>\n<h3>令和9年度入学生 一般選抜（1回）・社会人選抜（2回）・総合型選抜（4回） 入学試験結果</h3></section>",
   "old_slug": "page-2482"
  }
 ]

@@ -44,8 +44,7 @@ IMGMAP = {  # 旧パス: (新パス, alt, 幅, 高さ, class)
 }
 # ページ末尾に足す文章（旧サイトの iframe の地図は、外部読み込みになるため、リンクに替える）
 APPEND = {'results': '''<section><p><img class="photo" src="{{R}}assets/images/results/2026-12.webp" alt="令和9年度入学生 一般選抜（1回）・社会人選抜（2回）・総合型選抜（4回） 入学試験結果。合格番号は、2401、2403。" loading="lazy" width="2000" height="1125"></p>
-<h3>令和9年度入学生 一般選抜（1回）・社会人選抜（2回）・総合型選抜（4回） 入学試験結果</h3>
-<p>合格番号：2401、2403</p></section>''', 'dormitory': '''<section><p><a href="{{R}}assets/images/dormitory/villa-mary-flyer.jpg"><img class="photo flyer" src="{{R}}assets/images/dormitory/villa-mary-flyer.jpg" alt="女子指定寮 Villa Mary（ヴィラマリア）のチラシ。内容は、下の文章をご覧ください。" loading="lazy" width="1414" height="2000"></a></p>
+<h3>令和9年度入学生 一般選抜（1回）・社会人選抜（2回）・総合型選抜（4回） 入学試験結果</h3></section>''', 'dormitory': '''<section><p><a href="{{R}}assets/images/dormitory/villa-mary-flyer.jpg"><img class="photo flyer" src="{{R}}assets/images/dormitory/villa-mary-flyer.jpg" alt="女子指定寮 Villa Mary（ヴィラマリア）のチラシ。内容は、下の文章をご覧ください。" loading="lazy" width="1414" height="2000"></a></p>
 <p><small>画像をクリックすると、大きく表示されます。（2024年のチラシです。最新の内容は、管理会社へお問い合わせください。）</small></p></section>
 <section><h3>チラシの内容（文字での案内）</h3>
 <table class="info">
