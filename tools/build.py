@@ -29,7 +29,7 @@ def render(slug, title, lead, body, depth, canon_path):
     page = page.replace('{{NEWS}}', news_html(R))
     full = site['name_ja'] if not slug else '%s | %s' % (title, site['name_ja'])
     rep = {'{{TITLE}}': e(full), '{{ROBOTS}}': ('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">\n' if site.get('noindex') else ''), '{{DESC}}': e(describe(body, site['description']) if slug not in ('',) else site['description']), '{{CANON}}': site['origin'] + canon_path,
-           '{{NAV}}': nav, '{{FNAV}}': ' / '.join('<a href="%s%s/">%s</a>' % (R, s, e(n)) for s, n in site.get('footer_nav', [])), '{{NAME_JA}}': e(site['name_ja']), '{{NAME_EN}}': e(site['name_en']),
+           '{{NAV}}': nav, '{{FNAV}}': ' / '.join('<a href="%s%s/">%s</a>' % (R, s, e(n)) for s, n in site.get('footer_nav', [])), '{{NAME_JA}}': e(site['name_ja']), '{{AFFIL}}': e(site.get('affiliation', '')), '{{NAME_EN}}': e(site['name_en']),
            '{{H1}}': e(title if slug else site['name_en']), '{{LEAD}}': e(lead), '{{ADDRESS}}': e(site['address']),
            '{{TEL}}': e(site['tel']), '{{YEAR}}': YEAR, '{{R}}': R}
     for k, v in rep.items():
