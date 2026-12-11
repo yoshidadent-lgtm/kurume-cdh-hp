@@ -87,5 +87,9 @@
     ]
   ],
   "noindex": true,
-  "affiliation": "一般社団法人　久留米歯科医師会立"
+  "affiliation": "一般社団法人　久留米歯科医師会立",
+  "cta": {
+    "slug": "opencampus",
+    "label": "オープンキャンパス"
+  }
 }

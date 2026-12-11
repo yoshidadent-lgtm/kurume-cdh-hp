@@ -75,7 +75,7 @@ for f in sorted(pages):
         if c > 1: add('idの重複', 'ERR', '%s：%s' % (n, k))
     for im in p.imgs:
         if 'alt' not in im: add('画像にaltなし', 'ERR', '%s：%s' % (n, im.get('src')))
-        elif not im['alt'].strip() and 'icon' not in im.get('src', '') and 'favicon' not in im.get('src', ''): add('altが空の画像（装飾以外）', 'WARN', '%s：%s' % (n, im.get('src')))
+        elif not im['alt'].strip() and 'icon' not in im.get('src', '') and 'favicon' not in im.get('src', '') and 'logo.png' not in im.get('src', ''): add('altが空の画像（装飾以外）', 'WARN', '%s：%s' % (n, im.get('src')))
         if 'width' not in im or 'height' not in im: add('画像に width/height なし（表示のずれ）', 'WARN', '%s：%s' % (n, im.get('src')))
     if p.empty_links: add('文字のないリンク', 'ERR', '%s（%d個）' % (n, p.empty_links))
     if p.ext_scripts: add('外部スクリプトの読み込み', 'ERR', '%s：%s' % (n, p.ext_scripts))

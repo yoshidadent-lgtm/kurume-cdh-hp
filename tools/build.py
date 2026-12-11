@@ -35,11 +35,15 @@ ASSETV = _asset_version()
 def render(slug, title, lead, body, depth, canon_path):
     R = '../' * depth
     nav = ''.join('<a href="%s%s/"%s>%s</a>' % (R, s, ' aria-current="page"' if s == slug else '', e(t)) for s, t in site['nav'])
+    cta = site.get('cta')
+    if cta: nav += '<a class="cta" href="%s%s/">%s</a>' % (R, cta['slug'], e(cta['label']))
+    mbar = ('<nav class="mbar" aria-label="クイックメニュー"><a class="mb-oc" href="%sopencampus/">オープンキャンパス</a>'
+            '<a href="%sresults/">合格発表</a><a href="tel:%s">電話</a></nav>' % (R, R, re.sub(r'[^0-9]', '', site['tel'])))
     page = tpl('header.html') + body + tpl('footer.html')
     page = page.replace('{{NEWS}}', news_html(R))
     full = site['name_ja'] if not slug else '%s | %s' % (title, site['name_ja'])
     rep = {'{{TITLE}}': e(full), '{{ROBOTS}}': ('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">\n' if site.get('noindex') else ''), '{{DESC}}': e(describe(body, site['description']) if slug not in ('',) else site['description']), '{{CANON}}': site['origin'] + canon_path,
-           '{{NAV}}': nav, '{{FNAV}}': ' / '.join('<a href="%s%s/">%s</a>' % (R, s, e(n)) for s, n in site.get('footer_nav', [])), '{{NAME_JA}}': e(site['name_ja']), '{{ASSETV}}': ASSETV, '{{AFFIL}}': e(site.get('affiliation', '')), '{{NAME_EN}}': e(site['name_en']),
+           '{{BODYCLASS}}': ('home' if not slug else 'page'), '{{NAV}}': nav, '{{MBAR}}': mbar, '{{FNAV}}': ' / '.join('<a href="%s%s/">%s</a>' % (R, s, e(n)) for s, n in site.get('footer_nav', [])), '{{NAME_JA}}': e(site['name_ja']), '{{ASSETV}}': ASSETV, '{{AFFIL}}': e(site.get('affiliation', '')), '{{NAME_EN}}': e(site['name_en']),
            '{{H1}}': e(title if slug else site['name_en']), '{{LEAD}}': e(lead), '{{ADDRESS}}': e(site['address']),
            '{{TEL}}': e(site['tel']), '{{YEAR}}': YEAR, '{{R}}': R}
     for k, v in rep.items():
