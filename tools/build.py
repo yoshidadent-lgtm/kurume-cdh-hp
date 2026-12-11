@@ -8,6 +8,8 @@ pages = json.loads((ROOT/'data/pages.json').read_text(encoding='utf-8'))
 _imp = ROOT/'data/imported_pages.json'
 if _imp.exists(): pages += json.loads(_imp.read_text(encoding='utf-8'))
 news = json.loads((ROOT/'data/news.json').read_text(encoding='utf-8')) if (ROOT/'data/news.json').exists() else []
+_nm = ROOT/'data/news_manual.json'     # 手で足すお知らせ（取り込み直しても消えない）
+if _nm.exists(): news = sorted(news + json.loads(_nm.read_text(encoding='utf-8')), key=lambda n: n['date'], reverse=True)
 tpl = lambda n: (ROOT/'templates'/n).read_text(encoding='utf-8')
 YEAR = str(datetime.date.today().year)
 e = html.escape
