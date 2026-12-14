@@ -55,5 +55,9 @@ jobs:
         with:
           path: _site
 
+      # 2026-12-14：公開用ファイルを作った直後に、GitHub 側が「見つからない」と失敗することが続いたため、少し待つ。
+      - name: 公開の前に少し待つ（GitHub側の反映待ち）
+        run: sleep 30
+
       - id: deployment
         uses: actions/deploy-pages@v4
