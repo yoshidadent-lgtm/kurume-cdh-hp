@@ -213,3 +213,4 @@
 - 1枚目（「本校の沿革」の上）：コラージュ画像を、3枚の写真を横に並べた形に変更（`assets/images/about/about-1-kids.webp`、`about-2-practice.webp`、`about-3-ceremony.webp`。640×480、メタ情報なし）。スマホでは縦に並ぶ。`tools/import_wp.py` の `PAGE_FIXES['about']` と `data/imported_pages.json`、CSS は `.photo-trio`。
 - 古いコラージュ（`assets/images/shared/dental-hygienist-collage.webp`）は、「歯科衛生士とは」のページが、まだ使っているので、残してある。
 - 写真1は、右下の日付の表示を除くため、切り出した。写っている園児の顔が小さく見える（園・保護者の掲載の同意は、学校側で確認済みとして扱う：要確認）。写真3は、式典で挨拶をする学校長（ユーザー確認済み。alt は「学校長」）。
+- 2026-12-14：`main`（448d4b3）に反映し、公開を更新した（Actions 成功）。内容：学校案内の1枚目を、3枚の写真を並べた形に変更。
