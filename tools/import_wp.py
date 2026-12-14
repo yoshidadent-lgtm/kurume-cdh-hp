@@ -14,10 +14,10 @@ SLUG = {'school': 'about', 'dental-hygienist': 'dental-hygienist', 'flow': 'flow
         'equipment': 'facilities', 'interview': 'interview', 'faq': 'faq', 'page-2465': 'dormitory', 'page-2482': 'results'}
 # 旧サイトの画像 → 新サイトで使う画像（ユーザーから受領したもののみ）。ここにない画像は取り込まない。
 IMGMAP = {  # 旧パス: (新パス, alt, 幅, 高さ, class)
-    'images/dental-hygn/job_img01.jpg': ('assets/images/dental-hygienist/job-prevention.jpg', '歯科予防処置の実習の様子', 500, 417, 'photo'),
-    'images/dental-hygn/job_img02.jpg': ('assets/images/dental-hygienist/job-assistant.jpg', '歯科診療補助の実習の様子', 500, 417, 'photo'),
-    'images/dental-hygn/job_img03.jpg': ('assets/images/dental-hygienist/job-guidance.jpg', '歯科保健指導の実習の様子', 500, 417, 'photo'),
-    'images/dental-hygn/job_img04.jpg': ('assets/images/dental-hygienist/job-oralcare.jpg', '口腔健康管理の実習の様子', 500, 417, 'photo'),
+    'images/dental-hygn/job_img01.jpg': ('assets/images/dental-hygienist/job-prevention-2.webp', '歯科予防処置の実習。歯石を取り除く学生', 500, 417, 'photo'),
+    'images/dental-hygn/job_img02.jpg': ('assets/images/dental-hygienist/job-assistant-2.webp', '歯科診療補助の実習。診療を見学し、補助を学ぶ学生', 500, 417, 'photo'),
+    'images/dental-hygn/job_img03.jpg': ('assets/images/dental-hygienist/job-guidance-2.webp', '歯科保健指導の実習。園児の歯みがきを仕上げる学生', 500, 417, 'photo'),
+    'images/dental-hygn/job_img04.jpg': ('assets/images/dental-hygienist/job-oralcare-2.webp', '口腔健康管理の実習で使う、歯の模型・器具・国家試験の問題集などが並んだ机', 500, 417, 'photo'),
     # 「卒業までの流れ」。対応は、旧サイトの並び順（flow_02t〜05t）からの推定。要確認。
     'images/admission/flow_05t.jpg': ('assets/images/flow/year1.jpg', '1年次の授業の様子', 320, 214, 'photo small'),
     'images/admission/flow_02t.jpg': ('assets/images/flow/year2.jpg', '2年次の実習の様子', 320, 240, 'photo small'),
@@ -298,7 +298,8 @@ def clean(src):
     return out.strip()
 
 # ページごとの差し替え（2026-12-14：学校案内の1枚目を、3枚の写真を並べた形に）
-PAGE_FIXES = {'dental-hygienist': [('<img class="photo" src="{{R}}assets/images/shared/dental-hygienist-collage.webp" alt="卒業生の戴帽式、学校行事、実習の様子を集めた写真" loading="lazy" width="1000" height="500">', '<ul class="photo-trio"><li><img src="{{R}}assets/images/dental-hygienist/intro-1-ceremony.webp" alt="戴帽式で、ろうそくを手に誓いの言葉を読む学生と、列をつくって見守る学生たち" loading="lazy" width="640" height="480"></li><li><img src="{{R}}assets/images/dental-hygienist/intro-2-festa.webp" alt="歯の健康フェスタで、表彰を見守る本校の学生たち" loading="lazy" width="640" height="480"></li><li><img src="{{R}}assets/images/dental-hygienist/intro-3-lecture.webp" alt="外部の講師による特別講義を受ける学生たち" loading="lazy" width="640" height="480"></li></ul>')],
+PAGE_FIXES = {'dental-hygienist': [('<img class="photo med" src="{{R}}assets/images/shared/students-suits.jpg" alt="スーツ姿の本校の学生" loading="lazy" width="480" height="400">', '<figure class="fig-wide"><img src="{{R}}assets/images/about/about-students-ai.webp" alt="校舎の前に並んで笑顔を見せる、4人の女子学生。実習の白衣と、通学の服装（AI生成の画像）" loading="lazy" width="960" height="540"><figcaption class="imgnote">imageAI</figcaption></figure>'),
+                     ('<img class="photo" src="{{R}}assets/images/shared/dental-hygienist-collage.webp" alt="卒業生の戴帽式、学校行事、実習の様子を集めた写真" loading="lazy" width="1000" height="500">', '<ul class="photo-trio"><li><img src="{{R}}assets/images/dental-hygienist/intro-1-ceremony.webp" alt="戴帽式で、ろうそくを手に誓いの言葉を読む学生と、列をつくって見守る学生たち" loading="lazy" width="640" height="480"></li><li><img src="{{R}}assets/images/dental-hygienist/intro-2-festa.webp" alt="歯の健康フェスタで、表彰を見守る本校の学生たち" loading="lazy" width="640" height="480"></li><li><img src="{{R}}assets/images/dental-hygienist/intro-3-lecture.webp" alt="外部の講師による特別講義を受ける学生たち" loading="lazy" width="640" height="480"></li></ul>')],
               'about': [('<img class="photo" src="{{R}}assets/images/shared/dental-hygienist-collage.webp" alt="卒業生の戴帽式、学校行事、実習の様子を集めた写真" loading="lazy" width="1000" height="500">', '<ul class="photo-trio"><li><img src="{{R}}assets/images/about/about-1-kids.webp" alt="園児の歯みがきを手伝う、本校の学生" loading="lazy" width="640" height="480"></li><li><img src="{{R}}assets/images/about/about-2-practice.webp" alt="校内の実習室で、歯石の除去を練習する学生" loading="lazy" width="640" height="480"></li><li><img src="{{R}}assets/images/about/about-3-ceremony.webp" alt="式典で挨拶をする学校長。手前は参列する学生" loading="lazy" width="640" height="480"></li></ul>'),
                       ('<img class="photo med" src="{{R}}assets/images/shared/students-suits.jpg" alt="スーツ姿の本校の学生" loading="lazy" width="480" height="400">', '<figure class="fig-wide"><img src="{{R}}assets/images/about/about-students-ai.webp" alt="校舎の前に並んで笑顔を見せる、4人の女子学生。実習の白衣と、通学の服装（AI生成の画像）" loading="lazy" width="960" height="540"><figcaption class="imgnote">imageAI</figcaption></figure>'),
                       # 介護の写真を、「介護職員初任者研修」の見出しの下へ（元は、1つ前の「学費」の下にあった）
