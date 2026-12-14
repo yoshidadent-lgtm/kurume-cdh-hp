@@ -17,7 +17,7 @@ IMGMAP = {  # 旧パス: (新パス, alt, 幅, 高さ, class)
     'images/dental-hygn/job_img01.jpg': ('assets/images/dental-hygienist/job-prevention-2.webp', '歯科予防処置の実習。歯石を取り除く学生', 500, 417, 'photo'),
     'images/dental-hygn/job_img02.jpg': ('assets/images/dental-hygienist/job-assistant-2.webp', '歯科診療補助の実習。診療を見学し、補助を学ぶ学生', 500, 417, 'photo'),
     'images/dental-hygn/job_img03.jpg': ('assets/images/dental-hygienist/job-guidance-2.webp', '歯科保健指導の実習。園児の歯みがきを仕上げる学生', 500, 417, 'photo'),
-    'images/dental-hygn/job_img04.jpg': ('assets/images/dental-hygienist/job-oralcare-2.webp', '口腔健康管理の実習で使う、歯の模型・器具・国家試験の問題集などが並んだ机', 500, 417, 'photo'),
+    'images/dental-hygn/job_img04.jpg': ('assets/images/dental-hygienist/job-oralcare-3.webp', '口腔健康管理の実習。歯の模型を手に、ブラシで説明する学生', 500, 417, 'photo'),
     # 「卒業までの流れ」。対応は、旧サイトの並び順（flow_02t〜05t）からの推定。要確認。
     'images/admission/flow_05t.jpg': ('assets/images/flow/year1.jpg', '1年次の授業の様子', 320, 214, 'photo small'),
     'images/admission/flow_02t.jpg': ('assets/images/flow/year2.jpg', '2年次の実習の様子', 320, 240, 'photo small'),
