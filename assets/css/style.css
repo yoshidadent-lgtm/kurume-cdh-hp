@@ -157,3 +157,20 @@ main:focus{outline:none}
 .cur-sub{font-size:1.15rem;color:var(--dark);background:var(--bg);border-left:6px solid var(--accent);padding:6px 12px;margin:20px 0 10px}
 .subj-label{margin:8px 0 4px}.subjects{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0}.subjects li{background:#fff;border:1px solid var(--main);color:var(--dark);border-radius:999px;padding:2px 12px;font-size:.9rem;margin:0}
 @media(max-width:640px){.year{padding:0 14px 14px}.year h2{margin:0 -14px 12px;padding:10px 14px;font-size:1.15rem}.year-nav a{min-width:0;font-size:.95rem}}
+/* 入試について：節ごとの色帯・目次・出願資格の3枠 */
+.adm{--yc:#0b8479;--yb:#eef9f7;border:2px solid var(--yc);border-radius:16px;padding:0 18px 18px;margin:24px 0;background:var(--yb);overflow:hidden;scroll-margin-top:90px}
+.adm-flow{--yc:#a64e00;--yb:#fff4e8}.adm-support{--yc:#7a3fa6;--yb:#f6f0fb}
+.adm>h2{border:0;border-image:none;background:var(--yc);color:#fff;margin:0 -18px 14px;padding:12px 18px;font-size:1.3rem;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px}
+.adm>h2 small{font-size:.75rem;letter-spacing:.08em;font-weight:600;opacity:.92}
+.adm-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.adm-nav a{background:#fff;border:2px solid var(--yc);color:var(--yc);border-radius:999px;padding:4px 14px;font-weight:700;font-size:.92rem;text-decoration:none}.adm-nav a:hover{background:var(--yc);color:#fff}
+.adm-catch{font-weight:700;font-size:1.1rem;color:var(--yc);margin:0 0 14px}
+.policy{background:#fff;border:1px solid var(--yc);border-radius:12px;padding:12px 16px;margin:0 0 8px}.policy-title{margin:0 0 4px;font-weight:800;letter-spacing:.08em;color:var(--yc)}.policy ul{margin:0}
+.adm h3{background:#fff;border-left:8px solid var(--yc);border-image:none;padding:8px 12px;font-size:1.1rem;color:var(--text);margin:26px 0 10px;border-radius:0 8px 8px 0;scroll-margin-top:90px}
+.adm-fact{display:inline-block;background:var(--accent);color:#3a2600;font-weight:800;font-size:1.1rem;padding:8px 20px;border-radius:999px;margin:0 0 6px}
+.adm-sub{font-size:1rem;color:var(--yc);margin:12px 0 4px}
+.qual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0}.qual{background:#fff;border:2px solid var(--yc);border-radius:12px;padding:0 14px 8px;overflow:hidden}.qual h4{background:var(--yc);color:#fff;margin:0 -14px 8px;padding:8px 14px;font-size:.95rem}.qual ul{margin:0;padding-left:1.2em;font-size:.93rem}
+.adm .hl{background:linear-gradient(transparent 55%,#ffd98a 55%);font-size:1.1em}
+.adm table{background:#fff;width:100%}.adm table th{background:var(--yc);color:#fff;width:8em}.adm table td,.adm table th{border:1px solid var(--yc);padding:10px}
+.adm .doc{box-shadow:0 3px 10px #0002}
+@media(max-width:800px){.qual-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.adm{padding:0 14px 14px}.adm>h2{margin:0 -14px 12px;padding:10px 14px;font-size:1.15rem}}
