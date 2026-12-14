@@ -297,6 +297,9 @@ def clean(src):
     if not re.search(r'<(p|h\d|ul|ol|table|dl)\b', out): out = '<p>%s</p>' % out
     return out.strip()
 
+# ページごとの差し替え（2026-12-14：学校案内の1枚目を、3枚の写真を並べた形に）
+PAGE_FIXES = {'about': [('<img class="photo" src="{{R}}assets/images/shared/dental-hygienist-collage.webp" alt="卒業生の戴帽式、学校行事、実習の様子を集めた写真" loading="lazy" width="1000" height="500">', '<ul class="photo-trio"><li><img src="{{R}}assets/images/about/about-1-kids.webp" alt="園児の歯みがきを手伝う、本校の学生" loading="lazy" width="640" height="480"></li><li><img src="{{R}}assets/images/about/about-2-practice.webp" alt="校内の実習室で、歯石の除去を練習する学生" loading="lazy" width="640" height="480"></li><li><img src="{{R}}assets/images/about/about-3-ceremony.webp" alt="式典で挨拶をする来賓。手前は参列する学生" loading="lazy" width="640" height="480"></li></ul>')]}
+
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
               ('人間性をを育み', '人間性を育み'), ('求人のいただいています', '求人をいただいています'),
@@ -328,6 +331,7 @@ def main(path):
             news.append({'date': g(i, 'wp:post_date')[:10], 'title': title, 'body': clean(body) + NEWS_APPEND.get(g(i, 'wp:post_id'), ''), 'id': g(i, 'wp:post_id')})
     for pg in pages:
         for a, b in TEXT_FIXES: pg['body'] = pg['body'].replace(a, b)
+        for a, b in PAGE_FIXES.get(pg['slug'], []): pg['body'] = pg['body'].replace(a, b)
         pg['body'] = normalize_headings(pg['body'])
     order = list(SLUG.values()); pages.sort(key=lambda p: order.index(p['slug'])); news.sort(key=lambda n: n['date'], reverse=True)
     (ROOT/'data/imported_pages.json').write_text(json.dumps(pages, ensure_ascii=False, indent=1), encoding='utf-8')

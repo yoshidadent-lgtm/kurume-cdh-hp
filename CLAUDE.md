@@ -208,3 +208,8 @@
 - 順番：①リポジトリを Organization `kurume-dental-association` へ移す → ②ドメイン取得・DNS設定 → ③移動後のリポジトリで Pages のカスタムドメインを設定（Enforce HTTPS）→ ④サイト側の設定（`data/site.json` の `origin` を `https://kcdh.jp`、`base_path` を空に、`CNAME` を追加）→ ⑤作業ブランチで確認し、「main に push して」の合図で反映。
 - ④は、ドメインが使えるようになる前に `main` へ入れない（今の公開アドレスの表示が崩れるため）。
 - 本番の公開（検索の許可、`noindex` を外す）は、別途、ユーザーの合図で行う。
+
+## 学校案内の見直し（2026-12-14〜）
+- 1枚目（「本校の沿革」の上）：コラージュ画像を、3枚の写真を横に並べた形に変更（`assets/images/about/about-1-kids.webp`、`about-2-practice.webp`、`about-3-ceremony.webp`。640×480、メタ情報なし）。スマホでは縦に並ぶ。`tools/import_wp.py` の `PAGE_FIXES['about']` と `data/imported_pages.json`、CSS は `.photo-trio`。
+- 古いコラージュ（`assets/images/shared/dental-hygienist-collage.webp`）は、「歯科衛生士とは」のページが、まだ使っているので、残してある。
+- 写真1は、右下の日付の表示を除くため、切り出した。写っている園児の顔が小さく見える（園・保護者の掲載の同意は、学校側で確認済みとして扱う：要確認）。写真3は、式典で挨拶をする来賓（学校長ではない可能性。alt は「来賓」としてある）。
