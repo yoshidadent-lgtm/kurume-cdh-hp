@@ -34,7 +34,7 @@ IMGMAP = {  # 旧パス: (新パス, alt, 幅, 高さ, class)
     'images/dental-hygn/whats_img01.jpg': ('assets/images/shared/students-suits.jpg', 'スーツ姿の本校の学生', 480, 400, 'photo med'),
     # 学校案内。「学校の特長」の写真は、旧サイトの本文の並び順（01〜04）と、受領した順が一致するものと推定。要確認。
     'images/school/dr_photo.jpg': ('assets/images/about/principal.jpg', '学校長 首藤 俊介', 400, 480, 'photo principal'),
-    'images/school/school_point_img01.jpg': ('assets/images/about/point-01.jpg', '歯科用の器具（ミラーとピンセット）', 480, 380, 'photo med'),
+    'images/school/school_point_img01.jpg': ('assets/images/about/point-01-tools.webp', '実習室の歯科用ユニット。器具を並べたトレーが、ユニットの台に載っている', 480, 380, 'photo med'),
     'images/school/school_point_img02.jpg': ('assets/images/about/point-02.jpg', '歯の記録を書き込む実習の様子', 480, 380, 'photo med'),
     'images/school/school_point_img03.jpg': ('assets/images/about/point-03.jpg', '教科書を見ながら学ぶ学生', 480, 380, 'photo med'),
     'images/school/school_point_img04.jpg': ('assets/images/about/point-04-kaigo.webp', '介護職員初任者研修の実習の様子。ベッドでの介助を学ぶ学生たち', 480, 380, 'photo med'),
