@@ -226,3 +226,5 @@
 ## 歯科衛生士についてのページの見直し（2026-12-14〜）
 - 学校案内（`about`）の写真の見直しは、2026-12-14 に終了（ユーザー）。学校長の写真は、差し替えない。特長の2枚目・3枚目（`point-02.jpg`、`point-03.jpg`）は、古いまま。
 - 次は、`dental-hygienist`（歯科衛生士について）。使っている画像：コラージュ（`shared/dental-hygienist-collage.webp`）、仕事の写真4枚（`dental-hygienist/job-*.jpg`）、スーツ姿の5人（`shared/students-suits.jpg`）。
+- 2026-12-14（作業ブランチ）：「歯科医療のスペシャリストです」の下の写真（コラージュ）を、3枚の写真を横に並べた形に変更（学校案内と同じ `.photo-trio`）。写真：戴帽式、歯の健康フェスタ（表彰）、外部講師の特別講義（`assets/images/dental-hygienist/intro-1-ceremony.webp`、`intro-2-festa.webp`、`intro-3-lecture.webp`。640×480、メタ情報なし）。`tools/import_wp.py` の `PAGE_FIXES['dental-hygienist']`。古いコラージュ（`shared/dental-hygienist-collage.webp`）は、どのページも使わなくなったので削除。文章は変更していない（ユーザー指示）。
+- 写真3は、ホワイトボードの書き込みとスライドの文字（会社名・製品名）をぼかし、明るさを上げた。写真1も少し明るくした。写真2には、子ども・来賓・学生が写っている（掲載の同意は、学校側で確認済みとして扱う：要確認。特に、子どもと保護者）。
