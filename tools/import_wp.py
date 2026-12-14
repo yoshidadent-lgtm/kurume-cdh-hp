@@ -24,9 +24,6 @@ IMGMAP = {  # 旧パス: (新パス, alt, 幅, 高さ, class)
     'images/admission/flow_04t.jpg': ('assets/images/flow/year3.jpg', '3年次の授業の様子', 320, 243, 'photo small'),
     'images/admission/flow_03t.jpg': ('assets/images/flow/career.jpg', '学生のグループ活動の様子', 320, 240, 'photo small'),
     'images/dental-hyg_img02.png': ('assets/images/flow/school-life.webp', '学校行事（ボウリング大会・修学旅行・スポーツ大会）の様子', 1000, 500, 'photo'),
-    # 「就職について」の卒業生インタビュー。対応は、内容（久留米）からの推定。要確認。img04・sub04（オーストラリア勤務）は、旧サイトでコメントアウトされ非表示のため、載せない。
-    'images/realvoice/rl_vo_sub12.png': ('assets/images/career/voice2-workplace.png', '卒業生の勤務先の様子（久留米市内）', 360, 178, 'photo small'),
-    'images/realvoice/rl_vo_img12.jpg': ('assets/images/career/voice2-portrait.jpg', '歯科衛生士の卒業生', 407, 423, 'photo small'),
     'images/access/access.png': ('assets/images/access/access.png', '最寄駅から学校までのアクセス図（詳細は下の文章をご覧ください）', 602, 282, 'photo'),
     'images/canpus_image1.png': ('assets/images/opencampus/opencampus.webp', 'オープンキャンパスの様子', 1002, 387, 'photo'),
     # 学校案内と歯科衛生士についての、両方で使う画像
@@ -314,6 +311,8 @@ PAGE_FIXES['curriculum'] = [('<section><h2>カリキュラム</h2>', '<section><
 
 # 入試について：見出しの帯・目次・出願資格の3枠・節の区切り（文章は変えない。2026-12-14）
 PAGE_FIXES['admission'] = [('<section>募集要項\n    \n    <h2>RECRUIT</h2>', '<section class="adm adm-recruit" id="recruit"><h2>募集要項 <small>RECRUIT</small></h2>\n<nav class="adm-nav" aria-label="このページの内容"><a href="#recruit">募集要項</a><a href="#qual">出願資格</a><a href="#schedule">試験日程</a><a href="#flow">入学までの流れ</a><a href="#support">学費支援・奨学金</a></nav>'), ('<p>\n歯科医療のプロとして活躍できる歯科衛生士<br>という仕事に希望のお持ちのあなたをお待ちしています。\n </p><p>ADMISSION POLICY</p><ul>', '<p class="adm-catch">歯科医療のプロとして活躍できる歯科衛生士<br>という仕事に希望のお持ちのあなたをお待ちしています。</p><div class="policy"><p class="policy-title">ADMISSION POLICY</p><ul>'), ('</li></ul>\n<h3>１\u3000募集学科</h3>\n<p>\u3000\u3000\u3000歯科衛生士科（女子のみ/3年課程/50名）</p><h3>２\u3000入学方法・出願資格</h3>', '</li></ul></div>\n<h3>１\u3000募集学科</h3>\n<p class="adm-fact">歯科衛生士科（女子のみ/3年課程/50名）</p><h3 id="qual">２\u3000入学方法・出願資格</h3>'), ('<p>受験資格</p>', '<h4 class="adm-sub">受験資格</h4>'), ('<h4>指定校推薦入学試験の出願方法</h4><ul>', '<div class="qual-grid"><div class="qual"><h4>指定校推薦入学試験の出願方法</h4><ul>'), ('（3年1学期終了まで）</li></ul>\n<h4>高校推薦入学試験の出願方法</h4><ul>', '（3年1学期終了まで）</li></ul></div>\n<div class="qual"><h4>高校推薦入学試験の出願方法</h4><ul>'), ('（3年1学期終了まで）</li></ul>\n<h4>自己推薦入学試験の出願方法</h4><ul>', '（3年1学期終了まで）</li></ul></div>\n<div class="qual"><h4>自己推薦入学試験の出願方法</h4><ul>'), ('入学を希望される方</li></ul><h3>３\u3000試験日程等（本校試験）</h3>', '入学を希望される方</li></ul></div></div><h3 id="schedule">３\u3000試験日程等（本校試験）</h3>'), ('入学までの流れ\n    \n<h2>ENTRANCE EXAMINATION</h2>', '</section><section class="adm adm-flow" id="flow"><h2>入学までの流れ <small>ENTRANCE EXAMINATION</small></h2>'), ('受験料は各試験とも15,000円です。', '受験料は各試験とも<strong class="hl">15,000円</strong>です。'), ('<strong>実習費合計475,000円</strong>', '<strong class="hl">実習費合計475,000円</strong>'), ('</ul><h3>本校独自の学費支援制度</h3>', '</ul></section><section class="adm adm-support" id="support"><h2>学費支援・奨学金 <small>SUPPORT</small></h2><h3>本校独自の学費支援制度</h3>')]
+
+# 就職について：3つの節に区切り、REAL VOICE（卒業生メッセージ）は削除（写真・原稿の準備中。2026-12-14）
 
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
