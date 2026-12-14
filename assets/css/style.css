@@ -144,3 +144,16 @@ main:focus{outline:none}
 .best8 li::before{content:counter(best);position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;background:var(--main);color:#fff;font-weight:800;font-size:1.4rem;line-height:40px;text-align:center;box-shadow:0 2px 0 var(--dark)}
 .best8 .best-title{font-size:1.1rem;color:var(--dark)}.best8 li span{font-size:.92rem;line-height:1.6}
 @media(max-width:640px){.best8{grid-template-columns:1fr}}
+/* カリキュラム：学年ごとの枠 */
+.year-nav{display:flex;gap:10px;margin:14px 0 22px;flex-wrap:wrap}.year-nav a{flex:1 1 0;min-width:96px;text-align:center;text-decoration:none;color:#fff;font-weight:700;font-size:1.05rem;padding:10px 8px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.22)}.year-nav a b{font-size:1.5rem;margin-right:2px}
+.year-nav .y1,.year .y1{--yc:#0b8479}.year-nav .y2{--yc:#c25a00}.year-nav .y3{--yc:#8a4fb3}.year-nav a{background:var(--yc)}
+.year.y1{--yc:#0b8479;--yb:#eef9f7}.year.y2{--yc:#a64e00;--yb:#fff4e8}.year.y3{--yc:#7a3fa6;--yb:#f6f0fb}
+.year{background:var(--yb);border:2px solid var(--yc);border-radius:16px;padding:0 18px 16px;margin:24px 0;overflow:hidden;scroll-margin-top:90px}
+.year h2{border:0;border-image:none;background:var(--yc);color:#fff;margin:0 -18px 14px;padding:12px 18px;font-size:1.3rem;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.year h2 small{font-size:.75rem;letter-spacing:.08em;font-weight:600;opacity:.92}
+.year-no{display:inline-flex;align-items:center;justify-content:center;width:2.2em;height:2.2em;border-radius:50%;background:#fff;color:var(--yc);font-weight:800;font-size:1.2rem}
+.year-catch{font-weight:700;font-size:1.08rem;color:var(--yc);margin:0 0 12px}
+.year h3{font-size:1rem;color:var(--yc);border-bottom:2px solid var(--yc);padding-bottom:4px;margin:16px 0 8px}
+.cur-sub{font-size:1.15rem;color:var(--dark);background:var(--bg);border-left:6px solid var(--accent);padding:6px 12px;margin:20px 0 10px}
+.subj-label{margin:8px 0 4px}.subjects{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0}.subjects li{background:#fff;border:1px solid var(--main);color:var(--dark);border-radius:999px;padding:2px 12px;font-size:.9rem;margin:0}
+@media(max-width:640px){.year{padding:0 14px 14px}.year h2{margin:0 -14px 12px;padding:10px 14px;font-size:1.15rem}.year-nav a{min-width:0;font-size:.95rem}}
