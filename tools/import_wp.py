@@ -298,7 +298,7 @@ def clean(src):
     return out.strip()
 
 # ページごとの差し替え（2026-12-14：学校案内の1枚目を、3枚の写真を並べた形に）
-PAGE_FIXES = {'about': [('<img class="photo" src="{{R}}assets/images/shared/dental-hygienist-collage.webp" alt="卒業生の戴帽式、学校行事、実習の様子を集めた写真" loading="lazy" width="1000" height="500">', '<ul class="photo-trio"><li><img src="{{R}}assets/images/about/about-1-kids.webp" alt="園児の歯みがきを手伝う、本校の学生" loading="lazy" width="640" height="480"></li><li><img src="{{R}}assets/images/about/about-2-practice.webp" alt="校内の実習室で、歯石の除去を練習する学生" loading="lazy" width="640" height="480"></li><li><img src="{{R}}assets/images/about/about-3-ceremony.webp" alt="式典で挨拶をする来賓。手前は参列する学生" loading="lazy" width="640" height="480"></li></ul>')]}
+PAGE_FIXES = {'about': [('<img class="photo" src="{{R}}assets/images/shared/dental-hygienist-collage.webp" alt="卒業生の戴帽式、学校行事、実習の様子を集めた写真" loading="lazy" width="1000" height="500">', '<ul class="photo-trio"><li><img src="{{R}}assets/images/about/about-1-kids.webp" alt="園児の歯みがきを手伝う、本校の学生" loading="lazy" width="640" height="480"></li><li><img src="{{R}}assets/images/about/about-2-practice.webp" alt="校内の実習室で、歯石の除去を練習する学生" loading="lazy" width="640" height="480"></li><li><img src="{{R}}assets/images/about/about-3-ceremony.webp" alt="式典で挨拶をする学校長。手前は参列する学生" loading="lazy" width="640" height="480"></li></ul>')]}
 
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
