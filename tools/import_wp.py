@@ -38,7 +38,7 @@ IMGMAP = {  # 旧パス: (新パス, alt, 幅, 高さ, class)
     'images/school/school_point_img02.jpg': ('assets/images/about/point-02.jpg', '歯の記録を書き込む実習の様子', 480, 380, 'photo med'),
     'images/school/school_point_img03.jpg': ('assets/images/about/point-03.jpg', '教科書を見ながら学ぶ学生', 480, 380, 'photo med'),
     'images/school/school_point_img04.jpg': ('assets/images/about/point-04-kaigo-2.webp', '介護職員初任者研修の実習の様子。ベッドでの介助を学ぶ学生たち', 480, 380, 'photo med'),
-    'images/school/point_02.svg': ('assets/images/about/stat-offers.svg', '新卒有効求人倍率 20.5倍（平成28年 全衛協調査）', 400, 138, 'stat'),
+    'images/school/point_02.svg': ('assets/images/about/stat-offers-2.svg', '新卒有効求人倍率 23.1倍（全衛協 2026年6月発表）', 400, 138, 'stat'),
     'images/school/point_01.svg': ('assets/images/about/stat-employment.svg', '卒業後の進路決定率 100%', 400, 138, 'stat'),
     # 女子指定寮のチラシ（外部広告）。旧サイトでは、本文でなくアイキャッチ・ギャラリー側にあった可能性があるため、APPEND で置く。
 }
