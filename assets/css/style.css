@@ -174,3 +174,4 @@ main:focus{outline:none}
 .adm .doc{box-shadow:0 3px 10px #0002}
 @media(max-width:800px){.qual-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.adm{padding:0 14px 14px}.adm>h2{margin:0 -14px 12px;padding:10px 14px;font-size:1.15rem}}
+.doc-link{margin:8px 0 14px}.doc-btn{font-weight:700;padding:12px 24px}.doc-btn small{font-weight:400;font-size:.8em;margin-left:8px;opacity:.95}

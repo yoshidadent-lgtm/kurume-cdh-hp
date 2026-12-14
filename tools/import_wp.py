@@ -163,11 +163,12 @@ PROVIDED = {'principal-message': '''<p>歯科衛生士は国家資格であり�
 <p>本校では将来、仕事に誇りを持ち充実した生活を送れるように、必要な知識を深め、人としての信頼を得ることが出来る人材を育成することが私どもの使命と考えており、歯科衛生士という国家資格を取得し将来活躍するための基礎力と実践力の取得を目指します。</p>'''}
 
 def doc_img(name, alt):
-    # 募集要項の表（画像）。クリックで原寸の画像が開く。文字として読めるよう、alt に概要を書く。
-    from PIL import Image
-    w, h = Image.open(ROOT / 'assets/images/admission' / (name + '.webp')).size
+    # 募集要項の表は、画像を埋め込まず、リンク（ボタン）で案内する（本文と二重に見えるため。2026-12-14）。
+    # 画像（assets/images/admission/）は、リンク先として置く。alt は使わない。
     u = '{{R}}assets/images/admission/%s.webp' % name
-    return '<p><a href="%s"><img class="doc" src="%s" alt="%s" loading="lazy" width="%d" height="%d"></a></p>' % (u, u, alt, w, h)
+    return '<p class="doc-link"><a class="btn doc-btn" href="%s" target="_blank" rel="noopener">%sを見る<small>（別の画面で開きます）</small></a></p>' % (u, DOC_LABEL[name])
+
+DOC_LABEL = {'schedule-honko': '試験日程等（本校試験）', 'okinawa': '地方試験（沖縄会場）の案内', 'selection-method': '選抜方法', 'apply-documents': '出願に必要な書類', 'apply-payment': '受験料の振込先・出願先', 'exam-info': '入学試験の内容・会場・時間', 'result-notice': '結果の通知について', 'enrollment-procedure': '入学手続き等（学費・納入日程）', 'tuition-support': '本校独自の学費支援制度', 'higher-ed-support': '高等教育の修学支援新制度', 'jasso-loan': '日本学生支援機構 奨学金（貸与型）'}
 
 # 入試ページの [call_php file=...] のうち、募集要項（令和9年度）のPDFから作った画像。ファイル名 → 画像。
 ADMISSION_IMG = {
