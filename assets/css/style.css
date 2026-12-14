@@ -137,3 +137,4 @@ main:focus{outline:none}
 .features-photo{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:cover;border-radius:24px;box-shadow:0 8px 22px #0b84792e;border:4px solid #fff}
 
 .photo-trio{list-style:none;margin:12px 0 20px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.photo-trio li{margin:0;padding:0}.photo-trio img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}@media(max-width:640px){.photo-trio{gap:6px}.photo-trio img{border-radius:8px}}
+.fig-wide{position:relative;margin:12px 0 20px;max-width:min(640px,100%)}.fig-wide img{width:100%;height:auto;border-radius:10px;display:block}
