@@ -52,7 +52,7 @@
   "slug": "contact",
   "title": "お問い合わせ",
   "lead": "",
-  "body": "<section>お電話・ＦＡＸでのお問い合わせ\n    \n    <h2>INFORMATION</h2>\n\n  \nお電話でのお問い合わせ\n<p><a href=\"tel:0942346116\">0942-34-6116</a>09:00-17:00（日・祝除く）</p>\n  \n  \nFAXでのお問い合わせ\n<p>0942-32-7052 </p>メールでのお問い合わせ\n    \n    <h2>MAILFORM</h2>\n\n<p class=\"notice\"><strong>オンラインのお申込みフォームは、準備中です。</strong><br>恐れ入りますが、お電話（<a href=\"tel:0942346116\">0942-34-6116</a>、受付 9:00〜17:00・日曜祝日を除く）、または FAX（0942-32-7052）で、お申込み・お問い合わせください。</p></section>",
+  "body": "<section class=\"adm adm-recruit\" id=\"tel\"><h2>お電話・ＦＡＸでのお問い合わせ <small>INFORMATION</small></h2>\n<div class=\"contact-grid\"><div class=\"contact-card\"><h3>お電話でのお問い合わせ</h3><p class=\"contact-num\"><a href=\"tel:0942346116\">0942-34-6116</a></p><p class=\"contact-hours\">09:00-17:00（日・祝除く）</p></div><div class=\"contact-card\"><h3>FAXでのお問い合わせ</h3><p class=\"contact-num fax\">0942-32-7052</p></div></div></section>\n<section class=\"adm adm-flow\" id=\"mail\"><h2>メールでのお問い合わせ <small>MAILFORM</small></h2>\n<p class=\"notice\"><strong>オンラインのお申込みフォームは、準備中です。</strong><br>恐れ入りますが、お電話（<a href=\"tel:0942346116\">0942-34-6116</a>、受付 9:00〜17:00・日曜祝日を除く）、または FAX（0942-32-7052）で、お申込み・お問い合わせください。</p></section>",
   "old_slug": "contact"
  },
  {

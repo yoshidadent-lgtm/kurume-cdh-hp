@@ -194,3 +194,8 @@ main:focus{outline:none}
 .route .mv{font-size:.95rem;font-weight:700;color:var(--rc);padding:6px 0 6px;position:relative}.route .mv::before{content:"▼";display:block;text-align:center;font-size:.8rem;line-height:1}
 .route .goal{background:var(--rc);color:#fff}
 #car .route-grid{grid-template-columns:minmax(220px,360px)}
+/* お問い合わせ */
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.contact-card{background:#fff;border:2px solid var(--yc);border-radius:14px;padding:0 16px 16px;text-align:center;overflow:hidden}.contact-card h3{background:var(--yc);color:#fff;margin:0 -16px 12px;padding:10px 16px;font-size:1.05rem;border:0;border-radius:0}
+.contact-num{font-size:2rem;font-weight:800;margin:6px 0;letter-spacing:.02em;color:var(--dark)}.contact-num a{color:var(--dark);text-decoration:none;border-bottom:3px solid var(--accent)}.contact-hours{margin:0;font-weight:700}
+.adm .notice{background:#fff;border:2px dashed var(--yc);border-radius:12px;padding:14px 18px;margin:0;line-height:1.9}
+@media(max-width:640px){.contact-grid{grid-template-columns:1fr}.contact-num{font-size:1.7rem}}
