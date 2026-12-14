@@ -37,7 +37,7 @@ IMGMAP = {  # 旧パス: (新パス, alt, 幅, 高さ, class)
     'images/school/school_point_img01.jpg': ('assets/images/about/point-01.jpg', '歯科用の器具（ミラーとピンセット）', 480, 380, 'photo med'),
     'images/school/school_point_img02.jpg': ('assets/images/about/point-02.jpg', '歯の記録を書き込む実習の様子', 480, 380, 'photo med'),
     'images/school/school_point_img03.jpg': ('assets/images/about/point-03.jpg', '教科書を見ながら学ぶ学生', 480, 380, 'photo med'),
-    'images/school/school_point_img04.jpg': ('assets/images/about/point-04.jpg', '介護実習の様子', 480, 380, 'photo med'),
+    'images/school/school_point_img04.jpg': ('assets/images/about/point-04-kaigo.webp', '介護職員初任者研修の実習の様子。ベッドでの介助を学ぶ学生たち', 480, 380, 'photo med'),
     'images/school/point_02.svg': ('assets/images/about/stat-offers.svg', '新卒有効求人倍率 20.5倍（平成28年 全衛協調査）', 400, 138, 'stat'),
     'images/school/point_01.svg': ('assets/images/about/stat-employment.svg', '卒業後の進路決定率 100%', 400, 138, 'stat'),
     # 女子指定寮のチラシ（外部広告）。旧サイトでは、本文でなくアイキャッチ・ギャラリー側にあった可能性があるため、APPEND で置く。
@@ -299,7 +299,9 @@ def clean(src):
 
 # ページごとの差し替え（2026-12-14：学校案内の1枚目を、3枚の写真を並べた形に）
 PAGE_FIXES = {'about': [('<img class="photo" src="{{R}}assets/images/shared/dental-hygienist-collage.webp" alt="卒業生の戴帽式、学校行事、実習の様子を集めた写真" loading="lazy" width="1000" height="500">', '<ul class="photo-trio"><li><img src="{{R}}assets/images/about/about-1-kids.webp" alt="園児の歯みがきを手伝う、本校の学生" loading="lazy" width="640" height="480"></li><li><img src="{{R}}assets/images/about/about-2-practice.webp" alt="校内の実習室で、歯石の除去を練習する学生" loading="lazy" width="640" height="480"></li><li><img src="{{R}}assets/images/about/about-3-ceremony.webp" alt="式典で挨拶をする学校長。手前は参列する学生" loading="lazy" width="640" height="480"></li></ul>'),
-                      ('<img class="photo med" src="{{R}}assets/images/shared/students-suits.jpg" alt="スーツ姿の本校の学生" loading="lazy" width="480" height="400">', '<figure class="fig-wide"><img src="{{R}}assets/images/about/about-students-ai.webp" alt="校舎の前に並んで笑顔を見せる、4人の女子学生。実習の白衣と、通学の服装（AI生成の画像）" loading="lazy" width="960" height="540"><figcaption class="imgnote">imageAI</figcaption></figure>')]}
+                      ('<img class="photo med" src="{{R}}assets/images/shared/students-suits.jpg" alt="スーツ姿の本校の学生" loading="lazy" width="480" height="400">', '<figure class="fig-wide"><img src="{{R}}assets/images/about/about-students-ai.webp" alt="校舎の前に並んで笑顔を見せる、4人の女子学生。実習の白衣と、通学の服装（AI生成の画像）" loading="lazy" width="960" height="540"><figcaption class="imgnote">imageAI</figcaption></figure>'),
+                      # 介護の写真を、「介護職員初任者研修」の見出しの下へ（元は、1つ前の「学費」の下にあった）
+                      ('<img class="photo med" src="{{R}}assets/images/about/point-04-kaigo.webp" alt="介護職員初任者研修の実習の様子。ベッドでの介助を学ぶ学生たち" loading="lazy" width="480" height="380">', ''), ('<p>認定資格取得で就職にも有利。</p>', '<p>認定資格取得で就職にも有利。</p><img class="photo med" src="{{R}}assets/images/about/point-04-kaigo.webp" alt="介護職員初任者研修の実習の様子。ベッドでの介助を学ぶ学生たち" loading="lazy" width="480" height="380">')]}
 
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
