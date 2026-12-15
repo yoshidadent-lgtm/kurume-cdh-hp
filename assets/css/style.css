@@ -199,3 +199,4 @@ main:focus{outline:none}
 .contact-num{font-size:2rem;font-weight:800;margin:6px 0;letter-spacing:.02em;color:var(--dark)}.contact-num a{color:var(--dark);text-decoration:none;border-bottom:3px solid var(--accent)}.contact-hours{margin:0;font-weight:700}
 .adm .notice{background:#fff;border:2px dashed var(--yc);border-radius:12px;padding:14px 18px;margin:0;line-height:1.9}
 @media(max-width:640px){.contact-grid{grid-template-columns:1fr}.contact-num{font-size:1.7rem}}
+.site-footer .f-affil{margin:0 0 2px;font-size:.9rem;opacity:.95}
