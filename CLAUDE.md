@@ -273,3 +273,10 @@
 ## フッター（2026-12-15）
 - 2026-12-15（作業ブランチ）：全ページのフッターの学校名の上に、「一般社団法人　久留米歯科医師会立」を追加（ユーザー指示。ヘッダーと同じ `data/site.json` の `affiliation`。`templates/footer.html`、CSS は `.f-affil`）。
 - 2026-12-15：`main`（86f96f2）に反映し、公開を更新した（Actions 成功）。内容：フッターの学校名の上に「一般社団法人　久留米歯科医師会立」を追加。
+
+## ロゴ・ヘッダーの作り替え（2026-12-16、ユーザー指示）
+- 新しいロゴ：オレンジの円に白い歯と「KCDH」（マーク）＋学校名＋英語名の横長ロゴ。元の画像は `docs/logo/logo-wide-original.webp`（横長）、`docs/logo/mark-original.webp`（マークだけ、透明）。以前の笑顔の歯のロゴ（`docs/logo/logo-original.png`）は、使わなくなった（記録として残す）。
+- ヘッダー：学校名の文字＋小さなアイコンをやめ、横長ロゴの画像（`assets/images/logo-wide.webp`、alt は学校名と英語名）にした。ロゴの上に「一般社団法人　久留米歯科医師会立」の小さな文字は残す。PCは1行（ロゴ左・メニュー右。幅1240px）、スマホはロゴの幅 min(230px, 58vw)。`templates/header.html`、CSS は `.brand-logo`。
+- アイコン（`favicon.ico`、`favicon-32.png`、`apple-touch-icon.png`）は、マークから作り直した。以前の `assets/images/logo.png` は削除。
+- マークの元の画像は、歯の中に、半透明のしみ（顔を消した跡）があった。`tools/make_logo.py` が、歯の中を白で塗って消す（`python3 -I tools/make_logo.py`。scipy が必要）。ロゴを替えるときは、`docs/logo/` の元の画像を差し替えて、この手順で作り直す。ロゴの画像を替えるときは、ファイル名も替える（ブラウザの古い保存を避ける）。
+- 横長ロゴの背景はほぼ白（254）なので、真っ白に補正して使う。ヘッダーの背景は白のまま（色つきにする場合は、透明の背景が必要）。
