@@ -322,6 +322,9 @@ PAGE_FIXES['contact'] = [('<section>お電話・ＦＡＸでのお問い合わ�
 # お問い合わせフォーム（formzu）へのリンク。フォームのアドレスを替えるときは、ここと data/imported_pages.json を直す。
 PAGE_FIXES['contact'].append((FORM_NOTICE + '</section>', '<p>メールでのお問い合わせは、次のフォームからお送りください。</p>\n<p class="form-link"><a class="btn" href="https://ws.formzu.net/dist/S178838347/" target="_blank" rel="noopener noreferrer">お問い合わせフォームを開く<small>（外部のサービス「formzu」の画面が、別の画面で開きます）</small></a></p>\n<p class="notice">お急ぎの場合は、お電話（<a href="tel:0942346116">0942-34-6116</a>、受付 9:00〜17:00・日曜祝日を除く）または FAX（0942-32-7052）で、お問い合わせください。入力していただいた個人情報は、<a href="{{R}}privacy/">個人情報の取り扱い</a>にもとづいて取り扱います。</p></section>'))
 
+# オープンキャンパスの申込みフォーム（formzu）へのリンク。アドレスを替えるときは、ここと data/imported_pages.json を直す。
+PAGE_FIXES.setdefault('opencampus', []).append((FORM_NOTICE, '<p class="form-link"><a class="btn" href="https://ws.formzu.net/dist/S831563449/" target="_blank" rel="noopener noreferrer">オープンキャンパスのお申込みフォームを開く<small>（外部のサービス「formzu」の画面が、別の画面で開きます）</small></a></p>\n<p class="notice">お電話（<a href="tel:0942346116">0942-34-6116</a>、受付 9:00〜17:00・日曜祝日を除く）または FAX（0942-32-7052）でも、お申込みできます。入力していただいた個人情報は、<a href="{{R}}privacy/">個人情報の取り扱い</a>にもとづいて取り扱います。</p>'))
+
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
               ('人間性をを育み', '人間性を育み'), ('求人のいただいています', '求人をいただいています'),
