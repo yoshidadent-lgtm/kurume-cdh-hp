@@ -334,6 +334,9 @@ PAGE_FIXES.setdefault('document-request', []).append((FORM_NOTICE, '<p>資料（
 # 卒業生名簿の変更フォーム（formzu）
 PAGE_FIXES.setdefault('alumni', []).append((FORM_NOTICE, '<p class="form-link"><a class="btn" href="https://ws.formzu.net/dist/S39042479/" target="_blank" rel="noopener noreferrer">名簿内容変更のご連絡フォームを開く<small>（外部のサービス「formzu」の画面が、別の画面で開きます）</small></a></p>\n<p class="notice">お電話（<a href="tel:0942346116">0942-34-6116</a>、受付 9:00〜17:00・日曜祝日を除く）または FAX（0942-32-7052）でも、ご連絡いただけます。入力していただいた個人情報は、<a href="{{R}}privacy/">個人情報の取り扱い</a>にもとづいて取り扱います。</p>'))
 
+# 卒業生ページ：旧サイトの「（※は必須項目です。）」を消す（ユーザー指示 2026-12-18）
+PAGE_FIXES.setdefault('alumni', []).append(('名簿記載内容の変更を致します。（※は必須項目です。）<br>', '名簿記載内容の変更を致します。<br>'))
+
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
               ('人間性をを育み', '人間性を育み'), ('求人のいただいています', '求人をいただいています'),
