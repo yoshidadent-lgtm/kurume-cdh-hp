@@ -358,6 +358,8 @@ PAGE_FIXES.setdefault('opencampus', []).append(('<section>オープンキャン�
 
 PAGE_FIXES.setdefault('admission', []).append(('<h3 id="schedule">３\u3000試験日程等（本校試験）</h3>', '<h3 id="schedule">３\u3000試験日程等（本校試験）</h3>\n<p class="notice"><strong>令和9年度入学生の追加募集（2月・3月）を実施します。</strong><br>2月14日（日）と3月7日（日）に試験があります。日程は下のPDFの「追加試験日程」と、<a href="{{R}}news/add-recruit-20261208/">お知らせ</a>をご覧ください。</p>'))   # 追加募集（2月・3月）の案内（2026-12-26）。年度が変わったら外す
 
+PAGE_FIXES.setdefault('flow', []).append(('<img class="photo" src="{{R}}assets/images/flow/school-life.webp" alt="学校行事（ボウリング大会・修学旅行・スポーツ大会）の様子" loading="lazy" width="1000" height="500">', '<div class="photo-duo"><img src="{{R}}assets/images/flow/system-1-trip.webp" alt="学校行事で、回転木馬の前に集合した学生たち" loading="lazy" width="800" height="600"><img src="{{R}}assets/images/flow/system-2-mascot.webp" alt="キャラクターのきぐるみと記念撮影する、実習衣姿の学生たち" loading="lazy" width="800" height="600"></div>'))   # SYSTEMの写真を2枚に（2026-12-26）
+
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
               ('人間性をを育み', '人間性を育み'), ('求人のいただいています', '求人をいただいています'),

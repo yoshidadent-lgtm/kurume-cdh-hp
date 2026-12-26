@@ -269,3 +269,6 @@ main:focus{outline:none}
 /* 固定表示のお知らせ（data/news_manual.json の pinned: true） */
 .news li.pin{border-color:#b3261e;background:#fff7f6}
 .news .pin-mark{background:#b3261e;color:#fff;border-radius:4px;padding:0 8px;margin-right:8px;font-size:.85rem}
+
+/* 写真2枚を横に並べる（卒業までの流れ SYSTEM） */
+.photo-duo{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0 20px}.photo-duo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin:0}@media(max-width:640px){.photo-duo{gap:6px}}
