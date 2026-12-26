@@ -205,8 +205,9 @@ def pdf_list(rows):
         out.append('<li><a href="{{R}}%s" target="_blank" rel="noopener">%s</a>（PDF・%dページ・%s）</li>' % (path, title, len(PdfReader(f).pages), size))
     return '<ul class="files">%s</ul>' % ''.join(out)
 
-# 学校案内「大学等修学支援法による公開情報」（school_file）。ユーザーから受領したPDF。貸借対照表は、手書きのメモ・蛍光ペンのある写しだったため、保留。
-PROVIDED['school_file'] = pdf_list([
+# 学校案内「大学等修学支援法による公開情報」（school_file）。2026-12-26 から、PDFの一覧は専用ページ（data/pages.json の disclosure、手で管理）に移した。ここの _DISCLOSURE_LIST は、PDFを足すときの元の一覧（書き出しには使わない）。ユーザーから受領したPDF。貸借対照表は、手書きのメモ・蛍光ペンのある写しだったため、保留。
+PROVIDED['school_file'] = '<p>大学等修学支援法に基づく公開情報（資料10点）は、専用のページにまとめています。</p>\n<p class="doc-link"><a class="btn" href="{{R}}disclosure/">公開情報のページを見る</a></p>'
+_DISCLOSURE_LIST = pdf_list([
     ('assets/pdf/disclosure/01-faculties-overview.pdf', '確認申請を行う年度において設置している学部等の一覧・学校概要'),
     ('assets/pdf/disclosure/02-practical-experience-teachers.pdf', '実務経験のある教員等の授業科目一覧'),
     ('assets/pdf/disclosure/03-form-2.pdf', '様式第2号（実務経験のある教員等による授業科目の配置、外部人材の意見、成績評価の方針、財務・経営情報、学生の支援状況など）'),
