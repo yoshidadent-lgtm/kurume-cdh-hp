@@ -218,3 +218,12 @@ main:focus{outline:none}
 
 /* ページ上部に単独で置く目次ボタン（校内施設・設備） */
 .adm-nav-top{--yc:#0b8479;margin:24px 0 0}
+
+/* 在校生メッセージ（interview）：学年ごとの色つきカード。1年＝緑、2年＝オレンジ、3年＝紫 */
+.voice{--vc:#0b8479;background:#fff;border:2px solid var(--vc);border-radius:14px;padding:14px 18px 6px;margin:0 0 16px}
+.voice-y2{--vc:#a64e00}.voice-y3{--vc:#7a3fa6}
+.voice-head{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+.voice-year{background:var(--vc);color:#fff;font-weight:800;border-radius:999px;padding:3px 16px;font-size:.95rem}
+.voice-name{font-weight:700;color:var(--vc);font-size:1.05rem}
+.adm .voice h3{background:none;border:0;border-left:0;padding:0;margin:6px 0 8px;font-size:1.15rem;color:var(--text);border-radius:0}
+.voice p{margin:0 0 12px;line-height:1.9}
