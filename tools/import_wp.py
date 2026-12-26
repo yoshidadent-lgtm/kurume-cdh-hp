@@ -150,7 +150,7 @@ def fixlink(h):
     return h
 
 # NextGEN Gallery（[ngg ... ids="N"]）→ 受領した写真のギャラリー。ids と受領したフォルダの対応（旧サイトの本文の並び順と、ZIPの名前の番号が一致）
-NGG = {'1': ('shinsatsu', '診察室'), '3': ('hall', '多目的大ホール'), '4': ('library', '2F図書室'), '5': ('kiso', '4F基礎実習室'), '6': ('shinkan', '新館教室')}
+NGG = {'1': ('shinsatsu', '診察室'), '3': ('hall', '多目的大ホール'), '4': ('library', '2F図書室'), '5': ('kiso', '4F基礎実習室'), '6': ('shinkan', '教室')}
 
 # テーマ側（[call_php file=...]）にあった文章のうち、ユーザーから受け取ったもの。ファイル名 → HTML
 PROVIDED = {'principal-message': '''<p>歯科衛生士は国家資格であり社会より求められる職業です。<br>
@@ -344,7 +344,7 @@ PAGE_FIXES.setdefault('faq', []).append(('<section>よくあるご質問\n    \n
 PAGE_FIXES.setdefault('flow', []).append(('介護職員初任者研修、沖縄への修学旅行もあります。', '介護職員初任者研修、修学旅行もあります。'))
 
 # 校内施設・設備：他のページと同じ体裁（色帯の節＋目次ボタン）。2026-12-26
-PAGE_FIXES.setdefault('facilities', []).extend([('<section><h2>診察室</h2>', '<section class="adm adm-life" id="shinsatsu"><h2>診察室 <small>TREATMENT ROOM</small></h2><nav class="adm-nav" aria-label="このページの内容"><a href="#shinsatsu">診察室</a><a href="#hall">多目的大ホール</a><a href="#library">2F図書室</a><a href="#kiso">4F基礎実習室</a><a href="#shinkan">新館教室</a></nav>'), ('<h2>多目的大ホール</h2>', '</section>\n<section class="adm adm-flow" id="hall"><h2>多目的大ホール <small>MULTIPURPOSE HALL</small></h2>'), ('<h2>2F図書室</h2>', '</section>\n<section class="adm adm-support" id="library"><h2>2F図書室 <small>LIBRARY</small></h2>'), ('<h2>4F基礎実習室</h2>', '</section>\n<section class="adm adm-life" id="kiso"><h2>4F基礎実習室 <small>PRACTICE ROOM</small></h2>'), ('<h2>新館教室</h2>', '</section>\n<section class="adm adm-flow" id="shinkan"><h2>新館教室 <small>CLASSROOMS</small></h2>')])
+PAGE_FIXES.setdefault('facilities', []).extend([('<section><h2>診察室</h2>', '<section class="adm adm-life" id="shinsatsu"><h2>診察室 <small>TREATMENT ROOM</small></h2><nav class="adm-nav" aria-label="このページの内容"><a href="#shinsatsu">診察室</a><a href="#hall">多目的大ホール</a><a href="#library">2F図書室</a><a href="#kiso">4F基礎実習室</a><a href="#shinkan">教室</a></nav>'), ('<h2>多目的大ホール</h2>', '</section>\n<section class="adm adm-flow" id="hall"><h2>多目的大ホール <small>MULTIPURPOSE HALL</small></h2>'), ('<h2>2F図書室</h2>', '</section>\n<section class="adm adm-support" id="library"><h2>2F図書室 <small>LIBRARY</small></h2>'), ('<h2>4F基礎実習室</h2>', '</section>\n<section class="adm adm-life" id="kiso"><h2>4F基礎実習室 <small>PRACTICE ROOM</small></h2>'), ('<h2>教室</h2>', '</section>\n<section class="adm adm-flow" id="shinkan"><h2>教室 <small>CLASSROOMS</small></h2>')])
 
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
