@@ -31,7 +31,7 @@ IMGMAP = {  # 旧パス: (新パス, alt, 幅, 高さ, class)
     # 学校案内。「学校の特長」の写真は、旧サイトの本文の並び順（01〜04）と、受領した順が一致するものと推定。要確認。
     'images/school/dr_photo.jpg': ('assets/images/about/principal-2.webp', '学校長 首藤 俊介', 480, 576, 'photo principal'),
     'images/school/school_point_img01.jpg': ('assets/images/about/point-01-tools-2.webp', '実習室の歯科用ユニット。器具を並べたトレーが、ユニットの台に載っている', 480, 380, 'photo med'),
-    'images/school/school_point_img02.jpg': ('assets/images/about/point-02.jpg', '歯の記録を書き込む実習の様子', 480, 380, 'photo med'),
+    'images/school/school_point_img02.jpg': ('assets/images/about/point-02-2.webp', '実習で、口の中を診る学生と、記録をとる学生', 480, 380, 'photo med'),
     'images/school/school_point_img03.jpg': ('assets/images/about/point-03.jpg', '教科書を見ながら学ぶ学生', 480, 380, 'photo med'),
     'images/school/school_point_img04.jpg': ('assets/images/about/point-04-kaigo-2.webp', '介護職員初任者研修の実習の様子。ベッドでの介助を学ぶ学生たち', 480, 380, 'photo med'),
     'images/school/point_02.svg': ('assets/images/about/stat-offers-2.svg', '新卒有効求人倍率 23.1倍（全衛協 2026年6月発表）', 400, 138, 'stat'),
