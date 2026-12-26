@@ -356,6 +356,8 @@ PAGE_FIXES.setdefault('opencampus', []).append(('<img class="photo" src="{{R}}as
 
 PAGE_FIXES.setdefault('opencampus', []).append(('<section>オープンキャンパスのお申込み\n    \n    <h2>OPEN CAMPUS</h2>\n    \n     \n    \n', '<section><h2>オープンキャンパスのお申込み</h2>\n'))   # 英語だけの見出しをやめ、日本語に（2026-12-26）
 
+PAGE_FIXES.setdefault('admission', []).append(('<h3 id="schedule">３\u3000試験日程等（本校試験）</h3>', '<h3 id="schedule">３\u3000試験日程等（本校試験）</h3>\n<p class="notice"><strong>令和9年度入学生の追加募集（2月・3月）を実施します。</strong><br>2月14日（日）と3月7日（日）に試験があります。日程は下のPDFの「追加試験日程」と、<a href="{{R}}news/add-recruit-20261208/">お知らせ</a>をご覧ください。</p>'))   # 追加募集（2月・3月）の案内（2026-12-26）。年度が変わったら外す
+
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
               ('人間性をを育み', '人間性を育み'), ('求人のいただいています', '求人をいただいています'),
