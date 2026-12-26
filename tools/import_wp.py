@@ -370,6 +370,8 @@ PAGE_FIXES.setdefault('document', []).append(('求人票（裏）を見る<small
 
 PAGE_FIXES.setdefault('document', []).append(('<p class="notice"><strong>求人票の様式は、準備中です。</strong><br>お問い合わせは、久留米歯科衛生専門学校 求人係（電話 <a href="tel:0942346116">0942-34-6116</a>）まで、お願いします。</p>', '<p>求人票は、<strong>表と裏の2枚</strong>です。両方にご記入ください（印刷してお使いください）。</p><ol class="doc-steps"><li><strong>求人票（既卒者用・表と裏）に記入して、発送先へお送りください。</strong><p class="doc-link"><a class="btn doc-btn" href="{{R}}assets/pdf/forms/job-offer-graduate-front.pdf" target="_blank" rel="noopener">求人票（既卒者用・表）を見る<small>（PDF・1ページ・印刷できます）</small></a></p><p class="doc-link"><a class="btn doc-btn" href="{{R}}assets/pdf/forms/job-offer-graduate-back.pdf" target="_blank" rel="noopener">求人票（既卒者用・裏）を見る<small>（PDF・1ページ・印刷できます）</small></a></p></li></ol>'))   # 既卒者の求人票PDF（2026-12-26）
 
+PAGE_FIXES.setdefault('alumni', []).append(('<section>名簿内容変更連絡フォーム\n    \n    <h2>MAILFORM</h2>', '<section><h2>名簿内容変更連絡フォーム</h2>'))   # 見出しを日本語ひとつに（2026-12-26）
+
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
               ('人間性をを育み', '人間性を育み'), ('求人のいただいています', '求人をいただいています'),
