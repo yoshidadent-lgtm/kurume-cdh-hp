@@ -11,13 +11,14 @@ oc = json.loads((ROOT/'data/opencampus.json').read_text(encoding='utf-8')) if (R
 news = json.loads((ROOT/'data/news.json').read_text(encoding='utf-8')) if (ROOT/'data/news.json').exists() else []
 _nm = ROOT/'data/news_manual.json'     # 手で足すお知らせ（取り込み直しても消えない）
 if _nm.exists(): news = sorted(news + json.loads(_nm.read_text(encoding='utf-8')), key=lambda n: n['date'], reverse=True)
+news = sorted(news, key=lambda n: not n.get('pinned'))   # pinned: true のお知らせは、日付に関わらず先頭に固定（並びは保たれる）
 tpl = lambda n: (ROOT/'templates'/n).read_text(encoding='utf-8')
 YEAR = str(datetime.date.today().year)
 e = html.escape
 
 def news_html(R, limit=5):
     if not news: return '<p>お知らせはありません。</p>'
-    return '<ul class="news">' + ''.join('<li><span>%s</span> <a href="%snews/%s/">%s</a></li>' % (n['date'].replace('-', '.'), R, n['id'], e(n['title'])) for n in news[:limit]) + '</ul>'
+    return '<ul class="news">' + ''.join('<li%s><span>%s</span> <a href="%snews/%s/">%s</a></li>' % (' class="pin"' if n.get('pinned') else '', n['date'].replace('-', '.'), R, n['id'], ('<b class="pin-mark">重要</b>' if n.get('pinned') else '') + e(n['title'])) for n in news[:limit]) + '</ul>'
 
 def describe(body, fallback):
     # 本文の最初の部分から、説明文（約110文字）を作る。取れなければ、サイト全体の説明文。

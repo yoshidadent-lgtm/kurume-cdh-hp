@@ -265,3 +265,7 @@ main:focus{outline:none}
 .alert-text{flex:1 1 20em;font-weight:700}
 .alert-band a.alert-link{color:#fff;text-decoration:underline;font-weight:700;white-space:nowrap}
 .alert-band a.alert-link:hover{text-decoration:none}
+
+/* 固定表示のお知らせ（data/news_manual.json の pinned: true） */
+.news li.pin{border-color:#b3261e;background:#fff7f6}
+.news .pin-mark{background:#b3261e;color:#fff;border-radius:4px;padding:0 8px;margin-right:8px;font-size:.85rem}
