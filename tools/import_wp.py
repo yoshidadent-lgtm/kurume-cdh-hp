@@ -21,7 +21,7 @@ IMGMAP = {  # 旧パス: (新パス, alt, 幅, 高さ, class)
     # 「卒業までの流れ」。対応は、旧サイトの並び順（flow_02t〜05t）からの推定。要確認。
     'images/admission/flow_05t.jpg': ('assets/images/flow/year1.jpg', '1年次の授業の様子', 320, 214, 'photo small'),
     'images/admission/flow_02t.jpg': ('assets/images/flow/year2-2.webp', '2年次の実習の様子', 800, 600, 'photo small'),
-    'images/admission/flow_04t.jpg': ('assets/images/flow/year3.jpg', '3年次の授業の様子', 320, 243, 'photo small'),
+    'images/admission/flow_04t.jpg': ('assets/images/flow/year3-2.webp', '3年次の授業の様子', 800, 600, 'photo small'),
     'images/admission/flow_03t.jpg': ('assets/images/flow/career.jpg', '学生のグループ活動の様子', 320, 240, 'photo small'),
     'images/dental-hyg_img02.png': ('assets/images/flow/school-life.webp', '学校行事（ボウリング大会・修学旅行・スポーツ大会）の様子', 1000, 500, 'photo'),
     'images/canpus_image1.png': ('assets/images/opencampus/opencampus.webp', 'オープンキャンパスの様子', 1002, 387, 'photo'),
