@@ -227,3 +227,10 @@ main:focus{outline:none}
 .voice-name{font-weight:700;color:var(--vc);font-size:1.05rem}
 .adm .voice h3{background:none;border:0;border-left:0;padding:0;margin:6px 0 8px;font-size:1.15rem;color:var(--text);border-radius:0}
 .voice p{margin:0 0 12px;line-height:1.9}
+
+/* お知らせ：一覧は日付の印つきのカード、記事は枠つき（ほかのページの体裁に合わせる） */
+.news li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:#fff;border:2px solid #cfe9e5;border-radius:12px;padding:6px 14px;margin:0 0 10px}
+.news li span{background:#fff4e8;color:#a64e00;font-weight:700;border-radius:999px;padding:2px 12px;margin:0;font-size:.9rem}
+.news-card{background:#eef9f7;border:2px solid #0b8479;border-radius:16px;padding:20px 22px;margin:24px 0}
+.news-card>:first-child{margin-top:0}.news-card>:last-child{margin-bottom:0}
+.news-back{margin:8px 0 24px}

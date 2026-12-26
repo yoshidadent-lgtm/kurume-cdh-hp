@@ -65,10 +65,10 @@ for p in pages:
     urls.append(site['origin'] + '/' + (s + '/' if s else ''))
 
 # お知らせ（一覧と各記事）
-write('news/index.html', render('news', 'お知らせ', '', '<section>' + news_html('../', 100) + '</section>', 1, '/news/'))
+write('news/index.html', render('news', 'お知らせ', '', '<section class="adm adm-life" id="news"><h2>お知らせ <small>NEWS</small></h2>' + news_html('../', 100) + '</section>', 1, '/news/'))
 urls.append(site['origin'] + '/news/')
 for n in news:
-    write('news/%s/index.html' % n['id'], render('news', n['title'], n['date'].replace('-', '.'), '<section>%s</section>' % n['body'], 2, '/news/%s/' % n['id']))
+    write('news/%s/index.html' % n['id'], render('news', n['title'], n['date'].replace('-', '.'), '<section class="news-card">%s</section><p class="news-back"><a class="btn" href="../">お知らせ一覧へ</a></p>' % n['body'], 2, '/news/%s/' % n['id']))
     urls.append(site['origin'] + '/news/%s/' % n['id'])
 
 # 404（どの階層からでも表示できるよう、サイトの根元を絶対パスで指す）
