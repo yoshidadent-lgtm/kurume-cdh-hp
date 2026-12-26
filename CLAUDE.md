@@ -407,3 +407,4 @@
 - 2026-12-26（作業ブランチ）：お問い合わせ（`contact`）・学校見学会（`school-tour`）・資料請求（`document-request`）の英語見出し「MAILFORM」も、日本語の見出し（メールでのお問い合わせ／学校見学会参加希望の方へ／メールでのお申込み）ひとつにした（ユーザー指示）。資料請求ページの「INFORMATION」（お電話・FAXの節）は、まだ英語の見出しが残る。
 - 2026-12-26（作業ブランチ）：資料請求（`document-request`）とお問い合わせ（`contact`）の英語見出し「INFORMATION」を、日本語の見出し「お電話・ＦＡＸでのお問い合わせ」ひとつにした（ユーザー指示。資料請求は、電話・FAXの小見出しも h3 にした）。公開情報（`disclosure`）の「PUBLIC INFORMATION 公開情報」は、まだ英語つき（未決定）。
 - 2026-12-26（作業ブランチ）：公開情報（`disclosure`）の見出しを、「PUBLIC INFORMATION 公開情報」から、日本語の「公開情報」だけにした（ユーザー指示。`data/pages.json`）。
+- 2026-12-26：`main`（7cc16cd）に反映し、公開を更新した（Actions 成功）。内容：英語の見出し（MAILFORM・INFORMATION・PUBLIC INFORMATION）を、日本語だけにした（卒業生・同窓会案内、お問い合わせ、学校見学会、資料請求、公開情報）。
