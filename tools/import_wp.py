@@ -364,6 +364,8 @@ PAGE_FIXES.setdefault('document', []).append(('<ul class="files"><li><a href="{{
 
 PAGE_FIXES.setdefault('document', []).extend([('<section><strong><em></strong></em>', '<section>'), ('<p><strong><br></p>\n\n', ''), ('新卒者の求人について\n    \n    <h2>RECRUIT</h2>', '<h2>新卒者の求人について <small>RECRUIT</small></h2>'), ('</p>既卒者求人について\n    \n', '</p><h2>既卒者求人について</h2>\n'), ('</p>見学実習資料\n    <p>', '</p><h2>見学実習資料</h2>\n<p>'), ('</ol>お電話でのお問い合わせ\n', '</ol><h3>お電話でのお問い合わせ</h3>\n'), ('FAXでのお問い合わせ\n', '<h3>FAXでのお問い合わせ</h3>\n')])   # 閉じ忘れの<strong>を除き、見出しにする（2026-12-26）
 
+PAGE_FIXES.setdefault('document', []).append(('TEL 0942-34-6116</p>\n\n<p class="notice"><strong>求人票の様式は、準備中です。</strong><br>お問い合わせは、久留米歯科衛生専門学校 求人係（電話 <a href="tel:0942346116">0942-34-6116</a>）まで、お願いします。</p>', 'TEL 0942-34-6116</p>\n\n<p>求人票は、<strong>表と裏の2枚</strong>です。両方にご記入ください（印刷してお使いください）。</p><ol class="doc-steps"><li><strong>まず、「記入例」をご覧ください。</strong><p class="doc-link"><a class="btn doc-btn" href="{{R}}assets/pdf/forms/job-offer-example.pdf" target="_blank" rel="noopener">求人票の記入例を見る<small>（PDF・1ページ・別の画面で開きます）</small></a></p></li><li><strong>求人票（表と裏）に記入して、上の発送先へお送りください。</strong><p class="doc-link"><a class="btn doc-btn" href="{{R}}assets/pdf/forms/job-offer-front.pdf" target="_blank" rel="noopener">求人票（表）を見る<small>（PDF・1ページ・印刷できます）</small></a></p><p class="doc-link"><a class="btn doc-btn" href="{{R}}assets/pdf/forms/job-offer-back.pdf" target="_blank" rel="noopener">求人票（裏）を見る<small>（PDF・1ページ・印刷できます）</small></a></p></li></ol>'))   # 新卒者の求人票のPDF（表・裏・記入例）（2026-12-26）
+
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
               ('人間性をを育み', '人間性を育み'), ('求人のいただいています', '求人をいただいています'),
