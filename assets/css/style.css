@@ -279,3 +279,10 @@ main:focus{outline:none}
 .doc-steps>li::before{content:counter(ds);position:absolute;left:14px;top:12px;width:34px;height:34px;border-radius:50%;background:#a64e00;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .doc-steps .doc-link{margin:8px 0 10px}
 @media(max-width:640px){.doc-steps>li{padding:12px 12px 4px 50px}.doc-steps>li::before{left:10px;width:30px;height:30px}.doc-steps .doc-btn{display:block;text-align:center;border-radius:18px}.doc-steps .doc-btn small{display:block;margin:4px 0 0}}
+
+/* そのほかの書類の一覧（求人） */
+.doc-list{list-style:none;margin:10px 0 20px;padding:0;display:grid;gap:10px}
+.doc-list>li{background:#fff;border:2px solid #cfe9e5;border-radius:12px;padding:12px 16px 4px}
+.doc-list>li>strong{display:block}.doc-list>li>span{display:block;margin-top:2px;color:var(--muted,#4a5a58)}
+.doc-list .doc-link{margin:8px 0 10px}
+@media(max-width:640px){.doc-list .doc-btn{display:block;text-align:center;border-radius:18px}.doc-list .doc-btn small{display:block;margin:4px 0 0}}
