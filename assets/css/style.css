@@ -272,3 +272,10 @@ main:focus{outline:none}
 
 /* 写真2枚を横に並べる（卒業までの流れ SYSTEM） */
 .photo-duo{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0 20px}.photo-duo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin:0}@media(max-width:640px){.photo-duo{gap:6px}}
+
+/* 手順つきのPDFボタン（求人・見学実習） */
+.doc-steps{list-style:none;counter-reset:ds;margin:12px 0 20px;padding:0;display:grid;gap:12px}
+.doc-steps>li{counter-increment:ds;position:relative;background:#fff;border:2px solid #cfe9e5;border-radius:12px;padding:14px 16px 6px 58px}
+.doc-steps>li::before{content:counter(ds);position:absolute;left:14px;top:12px;width:34px;height:34px;border-radius:50%;background:#a64e00;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.doc-steps .doc-link{margin:8px 0 10px}
+@media(max-width:640px){.doc-steps>li{padding:12px 12px 4px 50px}.doc-steps>li::before{left:10px;width:30px;height:30px}.doc-steps .doc-btn{display:block;text-align:center;border-radius:18px}.doc-steps .doc-btn small{display:block;margin:4px 0 0}}

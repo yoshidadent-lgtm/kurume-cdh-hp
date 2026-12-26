@@ -360,6 +360,8 @@ PAGE_FIXES.setdefault('admission', []).append(('<h3 id="schedule">３\u3000試�
 
 PAGE_FIXES.setdefault('flow', []).append(('<img class="photo" src="{{R}}assets/images/flow/school-life.webp" alt="学校行事（ボウリング大会・修学旅行・スポーツ大会）の様子" loading="lazy" width="1000" height="500">', '<div class="photo-duo"><img src="{{R}}assets/images/flow/system-1-trip.webp" alt="学校行事で、回転木馬の前に集合した学生たち" loading="lazy" width="800" height="600"><img src="{{R}}assets/images/flow/system-2-mascot.webp" alt="キャラクターのきぐるみと記念撮影する、実習衣姿の学生たち" loading="lazy" width="800" height="600"></div>'))   # SYSTEMの写真を2枚に（2026-12-26）
 
+PAGE_FIXES.setdefault('document', []).append(('<ul class="files"><li><a href="{{R}}assets/pdf/forms/visit-practice-request.pdf" target="_blank" rel="noopener">本校学生の見学実習について（お願い）</a>（PDF・1ページ・202KB）</li><li><a href="{{R}}assets/pdf/forms/visit-practice-application.pdf" target="_blank" rel="noopener">見学実習生申込書</a>（PDF・1ページ・36KB）</li></ul>', '<ol class="doc-steps"><li><strong>まず、「お願い」をお読みください。</strong><p class="doc-link"><a class="btn doc-btn" href="{{R}}assets/pdf/forms/visit-practice-request.pdf" target="_blank" rel="noopener">本校学生の見学実習について（お願い）を見る<small>（PDF・1ページ・別の画面で開きます）</small></a></p></li><li><strong>「見学実習生申込書」に記入して、ご提出ください。</strong><p class="doc-link"><a class="btn doc-btn" href="{{R}}assets/pdf/forms/visit-practice-application.pdf" target="_blank" rel="noopener">見学実習生申込書を見る<small>（PDF・1ページ・別の画面で開きます・印刷できます）</small></a></p></li></ol>'))   # 見学実習のPDFを、手順つきのボタンに（2026-12-26）
+
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
               ('人間性をを育み', '人間性を育み'), ('求人のいただいています', '求人をいただいています'),
