@@ -22,7 +22,7 @@ IMGMAP = {  # 旧パス: (新パス, alt, 幅, 高さ, class)
     'images/admission/flow_05t.jpg': ('assets/images/flow/year1-2.webp', '1年次の授業の様子', 800, 600, 'photo small'),
     'images/admission/flow_02t.jpg': ('assets/images/flow/year2-2.webp', '2年次の実習の様子', 800, 600, 'photo small'),
     'images/admission/flow_04t.jpg': ('assets/images/flow/year3-2.webp', '3年次の授業の様子', 800, 600, 'photo small'),
-    'images/admission/flow_03t.jpg': ('assets/images/flow/career.jpg', '学生のグループ活動の様子', 320, 240, 'photo small'),
+    'images/admission/flow_03t.jpg': ('assets/images/flow/career-2.webp', '式典で証書を受け取る学生の様子', 800, 600, 'photo small'),
     'images/dental-hyg_img02.png': ('assets/images/flow/school-life.webp', '学校行事（ボウリング大会・修学旅行・スポーツ大会）の様子', 1000, 500, 'photo'),
     'images/canpus_image1.png': ('assets/images/opencampus/opencampus.webp', 'オープンキャンパスの様子', 1002, 387, 'photo'),
     # 学校案内と歯科衛生士についての、両方で使う画像
