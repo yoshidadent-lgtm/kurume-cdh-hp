@@ -247,3 +247,13 @@ main:focus{outline:none}
 .adm .fcard h3{background:none;border:0;border-left:0;padding:0;margin:0 0 6px;font-size:1.1rem;color:var(--yc);border-radius:0}
 .fcard ul{margin:6px 0 8px}
 @media(max-width:640px){.fstep{flex-direction:column}.fstep-img{flex:none;width:100%}}
+
+/* 学校案内：基本理念・教育目標 */
+.idea{background:#fff4e8;border:2px solid #a64e00;border-radius:14px;padding:14px 20px;margin:20px 0 14px}
+.idea-label{display:inline-block;background:#a64e00;color:#fff;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:3px 18px;margin:0 0 8px}
+.idea-text{font-size:1.15rem;font-weight:700;line-height:1.9;margin:0;color:var(--text)}
+.goals{background:#eef9f7;border:2px solid #0b8479;border-radius:14px;padding:14px 20px 10px;margin:0 0 24px}
+.goals .idea-label{background:#0b8479}
+.goals ol{list-style:none;counter-reset:g;margin:0;padding:0}
+.goals li{counter-increment:g;display:flex;align-items:center;gap:12px;background:#fff;border-radius:10px;padding:10px 14px;margin:0 0 8px;font-weight:700;font-size:1.05rem}
+.goals li::before{content:counter(g);flex:0 0 2em;height:2em;border-radius:50%;background:#0b8479;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}

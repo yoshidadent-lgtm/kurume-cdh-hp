@@ -347,6 +347,9 @@ PAGE_FIXES.setdefault('flow', []).append(('介護職員初任者研修、沖縄�
 # 校内施設・設備：他のページと同じ体裁（色帯の節＋目次ボタン）。2026-12-26
 PAGE_FIXES.setdefault('facilities', []).extend([('<section><h2>診察室</h2>', '<nav class="adm-nav adm-nav-top" aria-label="このページの内容"><a href="#shinsatsu">診察室</a><a href="#hall">多目的大ホール</a><a href="#library">2F図書室</a><a href="#kiso">4F基礎実習室</a><a href="#shinkan">教室</a></nav>\n<section class="adm adm-life" id="shinsatsu"><h2>診察室 <small>TREATMENT ROOM</small></h2>'), ('<h2>多目的大ホール</h2>', '</section>\n<section class="adm adm-flow" id="hall"><h2>多目的大ホール <small>MULTIPURPOSE HALL</small></h2>'), ('<h2>2F図書室</h2>', '</section>\n<section class="adm adm-support" id="library"><h2>2F図書室 <small>LIBRARY</small></h2>'), ('<h2>4F基礎実習室</h2>', '</section>\n<section class="adm adm-life" id="kiso"><h2>4F基礎実習室 <small>PRACTICE ROOM</small></h2>'), ('<h2>教室</h2>', '</section>\n<section class="adm adm-flow" id="shinkan"><h2>教室 <small>CLASSROOMS</small></h2>')])
 
+# 学校案内：英語だけの見出し（HISTORY、ABOUT SCHOOL）をやめ、日本語の見出しにした。基本理念・教育目標は、枠で目立たせた（2026-12-26）
+PAGE_FIXES.setdefault('about', []).extend([('<section>本校の沿革\n    \n    <h2>HISTORY</h2>', '<section><h2>本校の沿革</h2>'), ('本校の基本理念\n\n 歯科医療の専門知識と技術の習得を行うとともに、豊かな人間性を育み、学生自らが歯科衛生士としての自覚を持ち、自ら成長する力を身につけるよう導く。\n<br><br>教育目標\n\n<ol>\n   <li>医療人としての自覚を持った歯科衛生士の育成</li>\n<li>地域保健に貢献できる歯科衛生士の育成</li>\n<li>歯科衛生士を生涯の職業とする確固たる意志を持った人材の育成</li>\n </ol>学校概要\n    \n<h2>ABOUT SCHOOL</h2>', '<div class="idea"><p class="idea-label">本校の基本理念</p><p class="idea-text">歯科医療の専門知識と技術の習得を行うとともに、豊かな人間性を育み、学生自らが歯科衛生士としての自覚を持ち、自ら成長する力を身につけるよう導く。</p></div>\n<div class="goals"><p class="idea-label">教育目標</p><ol>\n   <li>医療人としての自覚を持った歯科衛生士の育成</li>\n<li>地域保健に貢献できる歯科衛生士の育成</li>\n<li>歯科衛生士を生涯の職業とする確固たる意志を持った人材の育成</li>\n </ol></div>\n<h2>学校概要</h2>')])
+
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
               ('人間性をを育み', '人間性を育み'), ('求人のいただいています', '求人をいただいています'),
