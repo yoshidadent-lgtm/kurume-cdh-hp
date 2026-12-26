@@ -372,6 +372,10 @@ PAGE_FIXES.setdefault('document', []).append(('<p class="notice"><strong>求人�
 
 PAGE_FIXES.setdefault('alumni', []).append(('<section>名簿内容変更連絡フォーム\n    \n    <h2>MAILFORM</h2>', '<section><h2>名簿内容変更連絡フォーム</h2>'))   # 見出しを日本語ひとつに（2026-12-26）
 
+PAGE_FIXES.setdefault('contact', []).append(('<h2>メールでのお問い合わせ <small>MAILFORM</small></h2>', '<h2>メールでのお問い合わせ</h2>'))   # MAILFORM見出しを日本語に（2026-12-26）
+PAGE_FIXES.setdefault('document-request', []).append(('メールでのお申込み\n    \n    <h2>MAILFORM</h2>', '<h2>メールでのお申込み</h2>'))   # MAILFORM見出しを日本語に（2026-12-26）
+PAGE_FIXES.setdefault('school-tour', []).append(('<section>学校見学会参加希望の方へ\n    \n    <h2>MAILFORM</h2>', '<section><h2>学校見学会参加希望の方へ</h2>'))   # MAILFORM見出しを日本語に（2026-12-26）
+
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
               ('人間性をを育み', '人間性を育み'), ('求人のいただいています', '求人をいただいています'),
