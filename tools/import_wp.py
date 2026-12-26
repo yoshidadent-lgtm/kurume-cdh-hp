@@ -379,6 +379,8 @@ def main(path):
         for a, b in TEXT_FIXES: pg['body'] = pg['body'].replace(a, b)
         for a, b in PAGE_FIXES.get(pg['slug'], []): pg['body'] = pg['body'].replace(a, b)
         pg['body'] = normalize_headings(pg['body'])
+        if pg['slug'] == 'flow':
+            import sys; sys.path.insert(0, str(ROOT/'tools')); from layout_flow import layout; pg['body'] = layout(pg['body'])  # 卒業までの流れ：色つきの枠・カード（2026-12-26）
     order = list(SLUG.values()); pages.sort(key=lambda p: order.index(p['slug'])); news.sort(key=lambda n: n['date'], reverse=True)
     (ROOT/'data/imported_pages.json').write_text(json.dumps(pages, ensure_ascii=False, indent=1), encoding='utf-8')
     (ROOT/'data/news.json').write_text(json.dumps(news, ensure_ascii=False, indent=1), encoding='utf-8')

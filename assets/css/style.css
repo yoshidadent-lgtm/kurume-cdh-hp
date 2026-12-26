@@ -234,3 +234,16 @@ main:focus{outline:none}
 .news-card{background:#eef9f7;border:2px solid #0b8479;border-radius:16px;padding:20px 22px;margin:24px 0}
 .news-card>:first-child{margin-top:0}.news-card>:last-child{margin-bottom:0}
 .news-back{margin:8px 0 24px}
+
+/* 卒業までの流れ（flow）：学年ごとのステップ（1年＝緑、2年＝オレンジ、3年＝紫、進路＝濃い緑灰）とカード */
+.fstep{--fc:#0b8479;display:flex;gap:18px;align-items:flex-start;background:#fff;border:2px solid var(--fc);border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.fs-2{--fc:#a64e00}.fs-3{--fc:#7a3fa6}.fs-c{--fc:#3b5b57}
+.fstep-img{flex:0 0 min(280px,38%)}.fstep-img .photo{width:100%;margin:0;aspect-ratio:4/3;object-fit:cover}
+.fstep-body{flex:1;min-width:0}
+.fstep-label{display:inline-block;background:var(--fc);color:#fff;font-weight:800;border-radius:999px;padding:3px 18px;margin:0 0 6px}
+.adm .fstep h3{background:none;border:0;border-left:0;padding:0;margin:4px 0 8px;font-size:1.15rem;color:var(--text);border-radius:0}
+.fstep p{margin:0 0 10px;line-height:1.9}
+.fcard{background:#fff;border:2px solid var(--yc);border-radius:14px;padding:12px 18px 8px;margin:0 0 14px}
+.adm .fcard h3{background:none;border:0;border-left:0;padding:0;margin:0 0 6px;font-size:1.1rem;color:var(--yc);border-radius:0}
+.fcard ul{margin:6px 0 8px}
+@media(max-width:640px){.fstep{flex-direction:column}.fstep-img{flex:none;width:100%}}
