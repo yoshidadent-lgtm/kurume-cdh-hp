@@ -376,6 +376,11 @@ PAGE_FIXES.setdefault('contact', []).append(('<h2>メールでのお問い合わ
 PAGE_FIXES.setdefault('document-request', []).append(('メールでのお申込み\n    \n    <h2>MAILFORM</h2>', '<h2>メールでのお申込み</h2>'))   # MAILFORM見出しを日本語に（2026-12-26）
 PAGE_FIXES.setdefault('school-tour', []).append(('<section>学校見学会参加希望の方へ\n    \n    <h2>MAILFORM</h2>', '<section><h2>学校見学会参加希望の方へ</h2>'))   # MAILFORM見出しを日本語に（2026-12-26）
 
+PAGE_FIXES.setdefault('document-request', []).append(('<section>お電話・ＦＡＸでのお問い合わせ\n    \n    <h2>INFORMATION</h2>\n\n  \nお電話でのお問い合わせ\n<p>', '<section><h2>お電話・ＦＡＸでのお問い合わせ</h2>\n<h3>お電話でのお問い合わせ</h3>\n<p>'))   # INFORMATION見出しを日本語に（2026-12-26）
+PAGE_FIXES.setdefault('document-request', []).append(('\n  \n  \nFAXでのお問い合わせ\n<p>0942-32-7052\xa0</p>', '\n<h3>FAXでのお問い合わせ</h3>\n<p>0942-32-7052\xa0</p>'))
+
+PAGE_FIXES.setdefault('contact', []).append(('<h2>お電話・ＦＡＸでのお問い合わせ <small>INFORMATION</small></h2>', '<h2>お電話・ＦＡＸでのお問い合わせ</h2>'))   # INFORMATION見出しを日本語に（2026-12-26）
+
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
               ('人間性をを育み', '人間性を育み'), ('求人のいただいています', '求人をいただいています'),
