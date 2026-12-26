@@ -19,7 +19,7 @@ IMGMAP = {  # 旧パス: (新パス, alt, 幅, 高さ, class)
     'images/dental-hygn/job_img03.jpg': ('assets/images/dental-hygienist/job-guidance-3.webp', '歯科保健指導の実習。歯の模型を手に、ブラシで説明する学生', 500, 417, 'photo'),
     'images/dental-hygn/job_img04.jpg': ('assets/images/dental-hygienist/job-oralcare-4.jpg', '口腔健康管理の実習。高齢者の人形に、口腔ケアを行う学生', 500, 417, 'photo'),
     # 「卒業までの流れ」。対応は、旧サイトの並び順（flow_02t〜05t）からの推定。要確認。
-    'images/admission/flow_05t.jpg': ('assets/images/flow/year1-2.webp', '1年次の授業の様子', 800, 600, 'photo small'),
+    'images/admission/flow_05t.jpg': ('assets/images/flow/year1-3.webp', '1年次の授業の様子', 800, 600, 'photo small'),
     'images/admission/flow_02t.jpg': ('assets/images/flow/year2-2.webp', '2年次の実習の様子', 800, 600, 'photo small'),
     'images/admission/flow_04t.jpg': ('assets/images/flow/year3-2.webp', '3年次の授業の様子', 800, 600, 'photo small'),
     'images/admission/flow_03t.jpg': ('assets/images/flow/career-2.webp', '式典で証書を受け取る学生の様子', 800, 600, 'photo small'),
