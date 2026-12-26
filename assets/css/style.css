@@ -257,3 +257,11 @@ main:focus{outline:none}
 .goals ol{list-style:none;counter-reset:g;margin:0;padding:0}
 .goals li{counter-increment:g;display:flex;align-items:center;gap:12px;background:#fff;border-radius:10px;padding:10px 14px;margin:0 0 8px;font-weight:700;font-size:1.05rem}
 .goals li::before{content:counter(g);flex:0 0 2em;height:2em;border-radius:50%;background:#0b8479;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+
+/* 緊急告知の帯（トップページ。data/site.json の alert） */
+.alert-band{background:#b3261e;color:#fff;font-size:.95rem;line-height:1.6}
+.alert-band .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding-top:10px;padding-bottom:10px}
+.alert-label{background:#fff;color:#b3261e;border-radius:999px;padding:1px 12px;font-size:.85rem;white-space:nowrap}
+.alert-text{flex:1 1 20em;font-weight:700}
+.alert-band a.alert-link{color:#fff;text-decoration:underline;font-weight:700;white-space:nowrap}
+.alert-band a.alert-link:hover{text-decoration:none}

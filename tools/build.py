@@ -43,6 +43,12 @@ def render(slug, title, lead, body, depth, canon_path):
     mbar = ('<nav class="mbar" aria-label="クイックメニュー"><a class="mb-oc" href="%sopencampus/">オープンキャンパス</a>'
             '<a href="%sresults/">合格発表</a><a href="tel:%s">電話</a></nav>' % (R, R, re.sub(r'[^0-9]', '', site['tel'])))
     page = tpl('header.html') + body + tpl('footer.html')
+    al = site.get('alert')   # 緊急告知の帯（トップページだけ。data/site.json の alert。enabled を false にすると消える）
+    if al and al.get('enabled') and not slug:
+        band = ('<div class="alert-band" role="region" aria-label="%s"><div class="wrap"><strong class="alert-label">%s</strong>'
+                '<span class="alert-text">%s</span><a class="alert-link" href="%s%s">%s</a></div></div>\n'
+                % (e(al['label']), e(al['label']), e(al['text']), R, al['link'], e(al.get('link_label', '詳しくはこちら'))))
+        page = page.replace('<header class="site-header">', band + '<header class="site-header">', 1)
     page = page.replace('{{NEWS}}', news_html(R))
     full = site['name_ja'] if not slug else '%s | %s' % (title, site['name_ja'])
     rep = {'{{TITLE}}': e(full), '{{ROBOTS}}': ('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">\n' if site.get('noindex') else ''), '{{DESC}}': e(describe(body, site['description']) if slug not in ('',) else site['description']), '{{CANON}}': site['origin'] + canon_path,

@@ -95,5 +95,12 @@
   "cta": {
     "slug": "opencampus",
     "label": "オープンキャンパス"
+  },
+  "alert": {
+    "enabled": true,
+    "label": "緊急のお知らせ",
+    "text": "令和9年度入学生の追加募集を実施します。試験日：2月14日（日）・3月7日（日）",
+    "link": "news/add-recruit-20261208/",
+    "link_label": "詳しくはこちら"
   }
 }
