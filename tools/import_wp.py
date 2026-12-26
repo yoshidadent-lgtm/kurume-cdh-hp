@@ -354,6 +354,8 @@ PAGE_FIXES.setdefault('about', []).append(('<h2>MESSAGE</h2>', '<h2>ごあいさ
 
 PAGE_FIXES.setdefault('opencampus', []).append(('<img class="photo" src="{{R}}assets/images/opencampus/opencampus.webp" alt="オープンキャンパスの様子" loading="lazy" width="1002" height="387">', ''))   # 「OPEN CAMPUS」の下の画像を削除（2026-12-26、ユーザー指示）
 
+PAGE_FIXES.setdefault('opencampus', []).append(('<section>オープンキャンパスのお申込み\n    \n    <h2>OPEN CAMPUS</h2>\n    \n     \n    \n', '<section><h2>オープンキャンパスのお申込み</h2>\n'))   # 英語だけの見出しをやめ、日本語に（2026-12-26）
+
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
               ('人間性をを育み', '人間性を育み'), ('求人のいただいています', '求人をいただいています'),
