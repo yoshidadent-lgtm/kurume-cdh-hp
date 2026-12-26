@@ -362,6 +362,8 @@ PAGE_FIXES.setdefault('flow', []).append(('<img class="photo" src="{{R}}assets/i
 
 PAGE_FIXES.setdefault('document', []).append(('<ul class="files"><li><a href="{{R}}assets/pdf/forms/visit-practice-request.pdf" target="_blank" rel="noopener">本校学生の見学実習について（お願い）</a>（PDF・1ページ・202KB）</li><li><a href="{{R}}assets/pdf/forms/visit-practice-application.pdf" target="_blank" rel="noopener">見学実習生申込書</a>（PDF・1ページ・36KB）</li></ul>', '<ol class="doc-steps"><li><strong>まず、「お願い」をお読みください。</strong><p class="doc-link"><a class="btn doc-btn" href="{{R}}assets/pdf/forms/visit-practice-request.pdf" target="_blank" rel="noopener">本校学生の見学実習について（お願い）を見る<small>（PDF・1ページ・別の画面で開きます）</small></a></p></li><li><strong>「見学実習生申込書」に記入して、ご提出ください。</strong><p class="doc-link"><a class="btn doc-btn" href="{{R}}assets/pdf/forms/visit-practice-application.pdf" target="_blank" rel="noopener">見学実習生申込書を見る<small>（PDF・1ページ・別の画面で開きます・印刷できます）</small></a></p></li></ol>'))   # 見学実習のPDFを、手順つきのボタンに（2026-12-26）
 
+PAGE_FIXES.setdefault('document', []).extend([('<section><strong><em></strong></em>', '<section>'), ('<p><strong><br></p>\n\n', ''), ('新卒者の求人について\n    \n    <h2>RECRUIT</h2>', '<h2>新卒者の求人について <small>RECRUIT</small></h2>'), ('</p>既卒者求人について\n    \n', '</p><h2>既卒者求人について</h2>\n'), ('</p>見学実習資料\n    <p>', '</p><h2>見学実習資料</h2>\n<p>'), ('</ol>お電話でのお問い合わせ\n', '</ol><h3>お電話でのお問い合わせ</h3>\n'), ('FAXでのお問い合わせ\n', '<h3>FAXでのお問い合わせ</h3>\n')])   # 閉じ忘れの<strong>を除き、見出しにする（2026-12-26）
+
 TEXT_FIXES = [('(1962年)', '(1947年)'),
               # 旧サイトの文章の、明らかな誤字・重複（2026-11-20 の点検で発見。意味は変えていない）
               ('人間性をを育み', '人間性を育み'), ('求人のいただいています', '求人をいただいています'),
